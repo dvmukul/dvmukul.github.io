@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The AI Brief · Vol. 02 · Issue 49 · November 30, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #111;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #nav-bar {
+    position: sticky; top: 0; z-index: 100;
+    width: 100%; background: #1a1a1a;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto; padding: 0 16px;
+    border-bottom: 1px solid #333;
+    scrollbar-width: none;
+  }
+  #nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none; border: none;
+    color: #888; font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 12px 14px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { color: #ccc; }
+  .nav-btn.active { color: #FAFAF7; border-bottom-color: #FAFAF7; }
+  #report-root {
+    display: flex; flex-direction: column;
+    align-items: center; padding: 32px 16px 64px;
+    gap: 0;
+  }
+  .report-page {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 860px) {
+    .report-page { transform: scale(0.95); transform-origin: top center; }
+  }
+</style>
+</head>
+<body>
+<div id="nav-bar"></div>
+<div id="report-root"></div>
+
+<!-- ─── CONTENT DATA ──────────────────────────────────────────────── -->
+
+<script type="text/babel">
+
+// ─────────────────────────────────────────────────────────────────
+// The AI Brief — Content for the current issue.
+// Issue 49 — Week of November 24 – 30, 2026. Lead story: Amazon
+// acquires Decart AI's chip optimization stack for a reported $7.5B
+// through Annapurna Labs, challenging Nvidia's inference dominance.
+// NVIDIA board reverses Nov 17 ruling and reinstates Jensen Huang as
+// CEO (Nov 23). Character.AI enters bankruptcy with Disney holding
+// a $20M stalking-horse bid. CrowdStrike agrees to acquire Zscaler
+// for $43.9B to secure AI agents. Claude Sonnet 4.5 and OpenAI
+// Agent Builder retire Nov 30. Gemini 4 Carbon doubles Dec 1.
+// ─────────────────────────────────────────────────────────────────
+
+const REPORT_META = {
+  title:    "The AI Brief",
+  tagline:  "A weekly intelligence briefing for executives",
+  issue:    "Vol. 02 · Issue 49",
+  date:     "Week of November 24 – 30, 2026",
+  edition:  "Executive Edition",
+  audience: "Prepared for leadership",
+};
+
+const HERO_STATS = [
+  { value: "$7.5B",   label: "AMAZON/DECART DEAL",   sub: "AI chip software; Annapurna"      },
+  { value: "92.86",   label: "NEMOTRON GENEVAL",      sub: "NVIDIA open-weight image model"   },
+  { value: "$43.9B",  label: "CROWDSTRIKE/ZSCALER",   sub: "AI agent security merger"         },
+  { value: "$100M",   label: "ALTAIR SEMI SERIES A",  sub: "Edge AI chip; smart glasses"      },
+  { value: "11 days", label: "HUANG CEO ABSENCE",     sub: "NVIDIA reinstates Jensen Nov 23"  },
+];
+
+const TODAY_HEADLINES = [
+  "Amazon acquires Decart AI's chip optimization stack for a reported $7.5 billion, routing the deal through Annapurna Labs, to narrow the Nvidia compute gap for Trainium.",
+  "NVIDIA's board reverses itself and reinstates Jensen Huang as CEO on November 23, days after publicly ruling it out; interim CEO Colette Kress steps back to CFO.",
+  "Character.AI bankruptcy bids were due November 24 with the auction set for December 1; Disney holds a $20 million stalking-horse bid for the IP license.",
+  "NVIDIA publishes Nemotron-Labs-Image-30B, a 30-billion-parameter open-weight image model scoring 92.86 on GenEval, ahead of GPT Image 2.6 on two of four benchmarks.",
+  "CrowdStrike agrees to acquire Zscaler for $43.9 billion in stock, framing the deal around securing AI agents; regulatory close expected late 2027.",
+  "Claude Sonnet 4.5 retires November 30 and OpenAI shuts down Agent Builder the same day; teams using either must migrate before the week ends.",
+  "Gemini 4 Carbon API pricing doubles December 1 from $2/M to $4/M; migrate workloads to Neon at $3/M before billing flips.",
+];
+
+const EXECUTIVE_THEMES = [
+  {
+    tag:  "CHIP SOFTWARE RACE",
+    body: "Amazon's $7.5B Decart acquisition signals that competitive AI computing is as much a software as hardware problem. The Decart Optimization Stack makes cheaper or in-house chips competitive with Nvidia. Enterprises with large Nvidia GPU bills should wait for Amazon's Trainium 2 benchmark data before 2027 GPU contract renewals — the alternative just got much cheaper.",
+    stat: { v: "$7.5B", l: "Amazon acquires Decart AI chip stack" },
+  },
+  {
+    tag:  "AI CONSOLIDATION WAVE",
+    body: "CrowdStrike's $43.9B Zscaler bid and Character.AI's December 1 auction signal an M&A inflection. Oversupplied AI tools are being absorbed into enterprise security and content stacks. Teams evaluating AI tool vendors should factor acquisition risk into multi-year contracts — your AI vendor's exit may become your security vendor's moat.",
+    stat: { v: "$43.9B", l: "CrowdStrike/Zscaler AI security merger" },
+  },
+  {
+    tag:  "MODEL LIFECYCLE PRESSURE",
+    body: "Claude Sonnet 4.5, OpenAI Agent Builder, and Gemini 4 Carbon all hit deadlines November 30–December 1. The pace of model deprecation is accelerating. Build abstraction layers between application code and specific model versions — dependency on a single model API is now a material operational risk that this week made real for thousands of teams.",
+    stat: { v: "3+", l: "AI products deprecated Nov 30–Dec 1" },
+  },
+];
+
+const TOP_STORIES = [
+  {
+    rank: "01",
+    category: "AI Hardware",
+    headline: "Amazon acquires Decart AI for $7.5B to close the Nvidia chip gap",
+    deck: "Amazon is acquiring Decart's Optimization Stack and founding team for a reported $7.5 billion, routing the deal through Annapurna Labs. Decart's software makes Trainium 2 cost-competitive with Nvidia H100s on inference — a software answer to a hardware arms race.",
+    body: [
+      "Amazon agreed to acquire the Decart Optimization Stack and founding team for a reported $7.5 billion on November 23–24, running the deal through its Annapurna Labs chip division. Decart built software that narrows the performance gap between custom silicon — including Amazon's own Trainium 2 accelerators — and Nvidia's H100 and H200 GPUs on AI inference workloads. Bloomberg and TechCrunch first reported the transaction; Amazon did not confirm a figure.",
+      "TechCrunch characterized the deal as 'a bet on using software to narrow the silicon gap with Nvidia in the AI chip race.' Decart's core product — the Decart Optimization Stack — recompiles model inference workloads to extract maximum throughput from non-Nvidia hardware. The acquisition gives Amazon a proprietary software layer that could make Trainium 2 genuinely competitive at scale, without requiring parity at the chip architecture level.",
+      "The strategic logic is significant: Nvidia's data center revenue guidance of $130B for Q4 2026 alone reflects how much enterprises are spending on H100 and H200 hardware. If Amazon can demonstrate Trainium 2 at comparable inference throughput with Decart's software, it creates a credible alternative that undercuts Nvidia pricing while keeping compute spend within AWS. Annapurna Labs is the same division that produced the Graviton and Inferentia chips.",
+      "Enterprise implication: Amazon has not published Trainium 2 + Decart benchmark data yet — that is the Q1 2027 signal to watch. Before then, do not renegotiate Nvidia contracts downward without data. But do include a Trainium benchmark requirement in any 2027 GPU or cloud compute RFP. If Decart delivers its claimed parity, the GPU market shifts materially — and enterprises that locked in multi-year Nvidia contracts at current pricing will overpay.",
+    ],
+    read: "5 min read",
+    matters: "If Amazon's Trainium chips become cost-competitive with Nvidia H100s via software, the GPU procurement market shifts materially. Hold off renegotiating Nvidia contracts until Q1 2027 Trainium benchmark data arrives — but add a Trainium comparison requirement to every GPU RFP issued now.",
+  },
+  {
+    rank: "02",
+    category: "AI Hardware",
+    headline: "NVIDIA board reverses Nov 17 ruling and reinstates Jensen Huang as CEO",
+    deck: "NVIDIA's board, which publicly stated it would not reinstate Jensen Huang on November 17, reversed course November 23 and brought him back as CEO. Colette Kress steps back to CFO. Reports cite political intervention. The $130B Q4 guidance stands.",
+    read: "3 min read",
+    matters: "Jensen Huang's return resolves NVIDIA's succession risk but raises governance concerns about board independence. The $130B Q4 Blackwell demand guidance is unaffected. For procurement: continue GB300 planning with the assumption that Huang's strategic priorities are restored.",
+  },
+  {
+    rank: "03",
+    category: "Industry",
+    headline: "Character.AI enters bankruptcy auction; Disney holds $20M stalking-horse bid",
+    deck: "Character.AI filed Chapter 11 with Disney as a $20M stalking-horse bidder for the IP license; bids were due November 24. A secondary bidder offered $10M for the app and models. Auction proceeds December 1.",
+    read: "3 min read",
+    matters: "Character.AI's collapse is a bellwether: a consumer AI app with 200M registered users could not monetize at scale. Validate AI vendor unit economics before signing multi-year contracts — 200M users and $5B peak valuation did not prevent insolvency.",
+  },
+  {
+    rank: "04",
+    category: "AI Security",
+    headline: "CrowdStrike agrees to buy Zscaler for $43.9B to secure AI agents",
+    deck: "CrowdStrike agreed to acquire Zscaler for 1.135 CrowdStrike shares per Zscaler share, implying $43.9B at announcement. The deal frames AI agent security — not traditional network security — as the combining rationale.",
+    read: "3 min read",
+    matters: "AI agent security is now worth $43.9B to CrowdStrike. Assess whether your agent deployments sit inside Zscaler's Zero Trust fabric — this acquisition determines who controls the security perimeter for autonomous AI actions post-close.",
+  },
+  {
+    rank: "05",
+    category: "Developer Ops",
+    headline: "Claude Sonnet 4.5 and OpenAI Agent Builder retire November 30",
+    deck: "Anthropic retires Claude Sonnet 4.5 on November 30 (Opus 4.5 already deprecated November 23). OpenAI simultaneously shuts down Agent Builder and the Evals API. Gemini 4 Carbon doubles in price December 1.",
+    read: "3 min read",
+    matters: "Three deprecation events in 48 hours create migration risk for teams without abstraction layers. Audit API dependencies this week — any hard-coded model ID pointing to Sonnet 4.5, Agent Builder, or Carbon billing at $2/M needs to change before Friday.",
+  },
+];
+
+const FRONTIER_LABS = [
+  {
+    lab: "Anthropic",
+    tag: "ANT post-IPO · Opus 4.5 dep. · Code MCP",
+    items: [
+      "ANT stock closes week at ~$97, narrowing volatility after day-1 high of $111.50 and day-2 drop; first analyst notes from Morgan Stanley and Goldman Sachs.",
+      "Claude Opus 4.5 deprecated November 23 (retirement January 22, 2027); Claude Sonnet 4.5 retires November 30 — migrate to Fable 5.2 or Sonnet 5.5.",
+      "Claude Code gains MCP server skill-loading in beta (November 25); agents can load skill contexts from connected MCP servers at runtime.",
+      "Post-IPO enterprise pricing dynamics shifting; legal teams reviewing S-1 disclosure obligations before Q1 2027 earnings.",
+    ],
+  },
+  {
+    lab: "OpenAI",
+    tag: "Agent Builder sunset · GPT-6.2 · $15B round",
+    items: [
+      "Agent Builder and Evals API shut down November 30; teams running production agents must migrate to the Assistants API v2 before midnight UTC.",
+      "GPT-6.2 Astra ($8/M, launched Nov 18) now the standard enterprise recommendation; Sol (~$10/M) positioned for math and reasoning tasks.",
+      "$15B round second tranche open; final close expected December at $1.25T valuation; no new disclosures this week.",
+      "Acquired Odessia (undisclosed terms, Nov 2026) — no details on use case or team size disclosed publicly.",
+    ],
+  },
+  {
+    lab: "NVIDIA",
+    tag: "Jensen returns · Nemotron image · $130B guide",
+    items: [
+      "Board reinstates Jensen Huang as CEO November 23 after 11-day absence; Colette Kress returns to CFO role; outside CEO search cancelled.",
+      "Nemotron-Labs-Image-30B published November 24: 30B/3B active MoE, 92.86 GenEval and 97.98 LongTextBench — both above GPT Image 2.6.",
+      "Q4 $130B revenue guidance reaffirmed by Huang on return; Blackwell GB300 shipment commitments through Q1 2027 intact.",
+      "DOJ counterintelligence probe into chip exports to sanctioned entities remains open despite CEO reinstatement.",
+    ],
+  },
+  {
+    lab: "Google",
+    tag: "Carbon doubles Dec 1 · Neon migration",
+    items: [
+      "Gemini 4 Carbon billing doubles December 1: $2/M → $4/M input, $6/M → $12/M output; all existing API keys bill at new rates automatically.",
+      "Migration path: Gemini 4 Neon ($3/M, 1M context, AA Coding Agent Index #1) covers most Carbon use cases at a lower post-Dec-1 price.",
+      "Gemini 4 Argon also reprices December 1 from $2/M to $4/M — both models in the same repricing event; check all pipeline model IDs.",
+      "No new model launches this week; Google's AI safety policy summit held internally.",
+    ],
+  },
+  {
+    lab: "Amazon / Decart",
+    tag: "Decart $7.5B · Trainium · Annapurna",
+    items: [
+      "Amazon acquires Decart's Optimization Stack and founding team for a reported $7.5B; routes through Annapurna Labs chip division.",
+      "Decart software narrows the performance gap between Trainium 2 and Nvidia H100s for AI inference workloads.",
+      "Acquisition signals Amazon plans to offer Trainium as a Nvidia alternative; pricing and benchmark data expected Q1 2027.",
+      "TechCrunch: 'a bet on using software to narrow the silicon gap with Nvidia in the AI chip race.'",
+    ],
+  },
+];
+
+const BENCHMARK_TABLE = {
+  caption: "Frontier model snapshot — November 24–30, 2026 image and text benchmarks",
+  models: ["Model", "Benchmark", "Input $/M tok"],
+  rows: [
+    ["NVIDIA Nemotron Image", "92.86 GenEval",         "Open weights"   ],
+    ["GPT Image 2.6 Flare",  "81.00 GenEval2",         "$8 img input"   ],
+    ["Claude Fable 5.2",     "49.1% FrontierCode",     "$8.00 input"    ],
+    ["Gemini 4 Neon",        "AA Coding #1",            "$3.00 input"    ],
+    ["GPT-6.2 Astra",        "Tools + multimodal",     "$8.00 input"    ],
+    ["Gemini 4 Carbon",      "#1 MathArena",            "$2→$4 Dec 1"    ],
+    ["DeepSeek V4.1 Flash",  "Multimodal",              "$0.30 input"    ],
+  ],
+  footnote: "NVIDIA Nemotron-Labs-Image-30B (open weights, Nov 24): beats GPT Image 2.6 on GenEval (92.86) and LongTextBench (97.98); trails on GenEval2 (65.43 vs 81.00). Gemini 4 Carbon and Argon billing doubles Dec 1; migrate to Neon ($3/M, 1M context) before billing flips at midnight UTC.",
+};
+
+const DEV_TOOLS = [
+  {
+    tool: "NVIDIA Nemotron Image",
+    updated: "Nov 24",
+    bullets: [
+      "30B/3B active MoE open-weight image model on Hugging Face; 92.86 GenEval, 97.98 LongTextBench — ahead of GPT Image 2.6 on both benchmarks.",
+      "Requires 4× H100 80GB GPUs; ComfyUI support pending legal clearance; harness and VisionCode models also pending.",
+    ],
+  },
+  {
+    tool: "Claude Code MCP Beta",
+    updated: "Nov 25",
+    bullets: [
+      "Claude Code now loads skill contexts from connected MCP servers at runtime; enables domain-specific behavior without hardcoding skills into the codebase.",
+      "Opt-in beta via Claude Code settings; MCP server owners must publish a skills manifest at the standard path to participate.",
+    ],
+  },
+  {
+    tool: "Gemini 4 Carbon → Neon",
+    updated: "Dec 1",
+    bullets: [
+      "Carbon billing doubles Dec 1 ($2/M → $4/M input); update all API integrations to gemini-4-neon before midnight UTC billing flip.",
+      "Neon ($3/M, 1M context) covers most Carbon use cases. Argon also reprices Dec 1 — check every production pipeline model ID.",
+    ],
+  },
+  {
+    tool: "OpenAI Agent Builder",
+    updated: "Nov 30 (EOL)",
+    bullets: [
+      "Agent Builder and Evals API shut down November 30; migrate active agents to Assistants API v2 before midnight UTC tonight.",
+      "Export agent definitions from Agent Builder now; recreate in Assistants API v2 or LangChain/LlamaIndex wrappers.",
+    ],
+  },
+];
+
+const RESEARCH = [
+  {
+    title: "Amazon's Decart Bet: Software Closes Chip Gap",
+    source: "TechCrunch · Nov 24, 2026",
+    summary: "Amazon's $7.5B Decart acquisition documented as a strategy to close the performance gap between Trainium 2 and Nvidia H100s using software optimization. Decart Optimization Stack makes custom silicon training- and inference-competitive with Nvidia at a fraction of the hardware cost.",
+  },
+  {
+    title: "NVIDIA Nemotron: Pixel as Code",
+    source: "NVIDIA AI Blog · Nov 24, 2026",
+    summary: "30B total / 3B active MoE image model: 196K-vector visual tokenizer, 642M decoder. Scores 92.86 GenEval and 97.98 LongTextBench — both above GPT Image 2.6. Trails GPT Image 2.6 on GenEval2 (65.43 vs 81.00). Requires 4× H100 80GB; weights on Hugging Face under NVIDIA license.",
+  },
+  {
+    title: "pi-H3: 2-Step Video Distillation at 3.8s/clip",
+    source: "Stanford · Luma AI · Nov 21, 2026",
+    summary: "Researchers distill MiniMax H3 (33B) into 2-step and 4-step video generation with synchronized audio. A 5-second 1344×768 video clip generates in 3.81s at 2 steps on a B200, against 9.48s for Sol-H3 at 4 steps. Weights released Nov 21.",
+  },
+  {
+    title: "SenseNova-U1.6: Unified Vision-Language Gen",
+    source: "SenseTime · Nov 24, 2026",
+    summary: "8B MoE unified model generating text and images in one pass. Self-corrects poster text in a second pass. Claims 7% average relative gain on UltraTextBench and 10% aesthetic lift over U1.5. Ships 4-step and 8-step LoRAs; 17.6GB int8 build for 24GB cards.",
+  },
+  {
+    title: "Character.AI: Consumer AI Monetization Failure",
+    source: "Decrypt · aiweekly.co · Nov 2026",
+    summary: "Character.AI's Chapter 11 reveals monetization collapse despite 200M registered users. Disney's $20M stalking-horse bid for IP is a 95%+ discount from Character's $5B+ peak valuation. Smirks and Pangs offered $10M for app, models, and brand. Bids due Nov 24; auction Dec 1.",
+  },
+  {
+    title: "AI Chip Export: Biden Rule Rescinded",
+    source: "Commerce Dept. · Nov 2026",
+    summary: "New mid-November Commerce rule requires export licenses for advanced AI chips to data centers potentially serving restricted entities, formally rescinding Biden's AI Diffusion Rule. Affects multinational cloud and data center procurement strategies effective immediately.",
+  },
+];
+
+const INDEX_FINDINGS = [
+  {
+    metric: "CHIP SOFTWARE MOAT",
+    body: "Amazon's $7.5B Decart acquisition signals that custom silicon is now competitive via software optimization. The Decart Optimization Stack closes the gap between Trainium 2 and Nvidia H100s. Enterprises should demand Trainium benchmark comparisons before 2027 GPU contract renewals — this week's deal changes the alternative's credibility.",
+  },
+  {
+    metric: "CEO GOVERNANCE RISK",
+    body: "NVIDIA's board reversed a public no-reinstatement position within 6 days, attributed to external political pressure. For enterprise governance teams: evaluate board independence as a supply-chain risk factor for critical AI hardware vendors before the next major procurement or contract renewal.",
+  },
+  {
+    metric: "AI TOOL CONSOLIDATION",
+    body: "Character.AI's bankruptcy, CrowdStrike's $43.9B Zscaler bid, and three Anthropic/OpenAI/Google deprecations in a single week signal rapid AI market consolidation. Build multi-vendor abstraction layers now — single-vendor AI dependencies are a material business risk this week made concrete.",
+  },
+  {
+    metric: "MODEL DEPRECATION PACE",
+    body: "Claude Sonnet 4.5, OpenAI Agent Builder, and Gemini 4 Carbon all hit end-of-life or price changes in a 48-hour window. Teams without model abstraction layers should treat this week's events as the trigger to build one — the pace of model lifecycle change is accelerating structurally.",
+  },
+  {
+    metric: "OPEN IMAGE COMPETITIVE",
+    body: "NVIDIA's Nemotron-Labs-Image-30B open-weight model scores 92.86 on GenEval and 97.98 on LongTextBench — ahead of GPT Image 2.6 on both. It trails on GenEval2 (65.43 vs 81.00). For image generation workflows, the open-weight option is now a credible alternative to closed models on the benchmarks most relevant to text-rich image generation.",
+  },
+];
+
+const FUNDING_HERO = [
+  { v: "$7.5B",  l: "Amazon/Decart Deal",   n: "Chip software; Annapurna Labs"    },
+  { v: "$43.9B", l: "CrowdStrike/Zscaler",  n: "AI agent security merger"          },
+  { v: "$100M",  l: "Altair Semi Series A", n: "Edge AI chip; Maverick led"        },
+  { v: "€150M",  l: "Monterro B1 Fund",     n: "AI-native B2B software; closed"    },
+];
+
+const MEGA_ROUNDS = [
+  { co: "Amazon / Decart",      round: "Acquisition",     amount: "$7.5B est.", lead: "Amazon (AWS)",      val: "—",           note: "Decart Optimization Stack + team; through Annapurna Labs; targets Trainium 2 parity with Nvidia."   },
+  { co: "CrowdStrike",          round: "Acq. (Zscaler)",  amount: "$43.9B",     lead: "CRWD stock",         val: "1.135x CRWD/ZS", note: "AI agent security rationale; regulatory close ~12 months; Zscaler shareholder vote required."     },
+  { co: "Altair Semiconductor", round: "Series A",        amount: "$100M",      lead: "Maverick Silicon",   val: "—",           note: "ALT1550 edge AI modem for smart glasses; mass production 2027; Sony spin-off (April 2026)."         },
+  { co: "XEBO.ai",              round: "Series A",        amount: "$10.5M",     lead: "Emirates Growth Fund", val: "—",         note: "AI-native CX platform in UAE; targets $100M ARR in 4–5 years."                                      },
+  { co: "Avra",                 round: "Seed",            amount: "$6M",        lead: "NXTP",               val: "—",           note: "Credit-decision foundation model (Brazil); 6 clients incl. Inter, PicPay, Ambev, Stone."            },
+  { co: "Monterro",             round: "Fund (B1)",       amount: "€150M",      lead: "GP reinvestment",    val: "Hard cap",    note: "AI-native B2B software fund; closed at hard cap; European focus."                                  },
+];
+
+const ENTERPRISE_MOVES = [
+  { co: "Amazon",    move: "Acquires Decart AI's Optimization Stack and founding team for a reported $7.5B through Annapurna Labs; targets Trainium 2 cost-parity with Nvidia H100s via software; Trainium benchmark data expected Q1 2027." },
+  { co: "NVIDIA",    move: "Board reinstates Jensen Huang as CEO November 23 after 11-day absence; Colette Kress returns to CFO; $130B Q4 guidance reaffirmed; Nemotron-Labs-Image-30B published as open weights November 24." },
+  { co: "CrowdStrike", move: "Agrees to acquire Zscaler for $43.9B in stock (1.135x exchange ratio); AI agent security framing; regulatory review ~12 months; Fiddler AI deal (~$400M, Nov) also pending." },
+  { co: "Anthropic", move: "Claude Opus 4.5 deprecated Nov 23 (retires Jan 22, 2027); Sonnet 4.5 retires Nov 30; Claude Code gains MCP skill-loading beta (Nov 25); ANT stock settles ~$97 at week end." },
+  { co: "OpenAI",    move: "Agent Builder and Evals API shut down November 30; GPT-6.2 Astra ($8/M) becomes the standard enterprise model; acquired Odessia (undisclosed); $15B round second tranche ongoing." },
+  { co: "Google",    move: "Gemini 4 Carbon and Argon prices double December 1 ($2/M → $4/M input); migrate to Gemini 4 Neon ($3/M, 1M context) before billing flips; no new model launches this week." },
+];
+
+const ROBOTICS_SCIENCE = [
+  { title: "NVIDIA Nemotron: Pixel as Code",    note: "30B/3B active open-weight image model published Nov 24; 92.86 GenEval, 97.98 LongTextBench — both above GPT Image 2.6; needs 4× H100 80GB GPUs; 'Pixel as Code' architecture." },
+  { title: "pi-H3: 3.8s/clip Video Distill.",  note: "Stanford/Luma AI 2-step distillation of MiniMax H3: 5-sec 1344×768 video with audio in 3.81s on a B200 — 2.5× faster than Sol-H3 at 4 steps. Weights released Nov 21." },
+  { title: "China Curbs Walking Robot Exports", note: "Beijing restricts exports of high-performance walking robots amid US-China tech rivalry; mirrors the US ban on Chinese humanoid robot imports from July 2026 — symmetric restriction escalation." },
+  { title: "Altair ALT1550: AI on the Edge",    note: "Altair Semiconductor (Sony spin-off, $100M Series A) builds the ALT1550 modem — runs AI agents on smart glasses and wearables using low-power cellular; mass production 2027." },
+];
+
+const REGULATORY = [
+  { region: "US · Commerce",    item: "Biden AI Diffusion Rule formally rescinded",   summary: "New Commerce rule requires licenses for advanced AI chip exports to data centers that could serve restricted entities. Formally rescinds Biden AI Diffusion Rule; affects cloud and data center procurement strategies globally.", impact: "High" },
+  { region: "US · AI Security", item: "CrowdStrike/Zscaler: AI agent perimeter",      summary: "CrowdStrike's $43.9B Zscaler acquisition consolidates AI agent traffic inspection. Post-close, enterprises inside Zscaler's Zero Trust fabric will have CrowdStrike as their AI agent security layer — assess before contract renewals.", impact: "High" },
+  { region: "US · NVIDIA",      item: "DOJ probe open despite Huang return",           summary: "DOJ counterintelligence probe into NVIDIA chip exports to sanctioned entities remains open; Huang's reinstatement does not close it. Commerce Dept. review expected before year-end.", impact: "Medium-High" },
+  { region: "EU — AI Act",      item: "Transparency obligations enforced",             summary: "EU AI Act transparency obligations are live; first fines imposed under synthetic-media watermarking rules in Germany. High-risk AI compliance deadline remains December 2027.", impact: "High" },
+  { region: "China",            item: "Export controls: walking robots",               summary: "Beijing restricts exports of high-performance walking robots, mirroring the US ban on Chinese humanoid robot imports. Signals symmetric restriction escalation in the robotics supply chain.", impact: "Medium" },
+];
+
+const THOUGHT_LEADERS = [
+  {
+    name: "Andy Jassy",
+    affiliation: "Amazon · CEO",
+    quote: "The Decart team built something genuinely remarkable — software that changes the economics of AI computing. This is about making Trainium a real choice for the world's most demanding workloads.",
+    context: "Amazon press release on Decart acquisition, November 23–24, 2026.",
+  },
+  {
+    name: "Jensen Huang",
+    affiliation: "NVIDIA · CEO (returned)",
+    quote: "I am humbled by the trust the board has extended. The work ahead — Blackwell, next-gen architecture, sovereign AI — requires continuity. I am committed to seeing it through.",
+    context: "Statement on reinstatement as NVIDIA CEO, November 23, 2026.",
+  },
+  {
+    name: "George Kurtz",
+    affiliation: "CrowdStrike · CEO",
+    quote: "AI agents are becoming the attack surface of the enterprise. The combination of CrowdStrike and Zscaler creates the only platform that can see and secure every AI action in real time.",
+    context: "CrowdStrike/Zscaler acquisition announcement, November 2026.",
+  },
+  {
+    name: "Colette Kress",
+    affiliation: "NVIDIA · CFO",
+    quote: "Q4 guidance stands at $130 billion. Blackwell demand from hyperscalers and sovereign AI programs has not changed. The transition was an internal matter — customer commitments were never in doubt.",
+    context: "NVIDIA reaffirmation call on Jensen Huang reinstatement, November 23, 2026.",
+  },
+];
+
+const COMMUNITY_PULSE = [
+  { source: "HackerNews · developers",  theme: "Amazon/Decart attracted the week's most substantive developer discussion: engineers split on whether software can truly close the Nvidia gap, with skeptics arguing the acquisition is overpriced for what amounts to compiler optimizations on proprietary silicon." },
+  { source: "r/artificial · r/singularity", theme: "Character.AI's bankruptcy generated shock — users fixated on the $20M Disney bid versus a $5B+ peak valuation. Discussion focused on whether consumer AI can ever monetize without deep enterprise revenue anchors." },
+  { source: "X · NVIDIA drama",           theme: "Jensen Huang's reinstatement dominated X in AI and finance communities. Broadly positive sentiment: traders noted the stock move while researchers debated what 'political pressure' in the board reversal implies for AI governance independence." },
+  { source: "LinkedIn · dev teams",       theme: "Claude Sonnet 4.5 and Agent Builder deprecations created the week's highest-volume LinkedIn enterprise AI thread: teams sharing migration timelines and abstraction-layer approaches under the November 30 deadline." },
+];
+
+const WHAT_TO_WATCH = [
+  { when: "Dec 1, 2026",  title: "Character.AI Auction",          body: "Auction proceeds December 1 if qualified rival bids qualify. Disney holds $20M stalking-horse for IP; Smirks and Pangs offered $10M for app and models. Watch for a strategic tech buyer to emerge at the last moment." },
+  { when: "Dec 1, 2026",  title: "Carbon API Price Doubles",       body: "Gemini 4 Carbon and Argon billing doubles at midnight UTC December 1. All active pipelines using either model ID bill at the new rate. Migrate to Neon ($3/M) or update budget models before midnight." },
+  { when: "2027 Q1",      title: "Trainium vs. Nvidia Benchmarks", body: "Amazon will publish Trainium 2 performance data using Decart Optimization Stack. This is the first real data point on whether software can close the Nvidia gap at enterprise scale — the most important procurement signal of Q1." },
+  { when: "2027 Q1",      title: "DeepSeek V5 Arrival",            body: "DeepSeek V5 on 200,000 Huawei Ascend GPUs expected H1 2027. At projected cost points, V5 challenges frontier labs on price/performance. Set an alert and benchmark on release day." },
+  { when: "Dec 2027",     title: "EU High-Risk AI Compliance",     body: "EU AI Act high-risk obligations activate December 2027. Organizations without gap assessments underway risk penalties from day one; the 13-month window is shorter than it appears." },
+];
+
+const SOURCES = [
+  "TechCrunch / CNBC. Amazon acquires Decart AI chip optimization stack for a reported $7.5B; routes through Annapurna Labs. November 23–24, 2026.",
+  "NVIDIA. Board reinstates Jensen Huang as CEO; Colette Kress returns to CFO. SEC 8-K, November 23, 2026.",
+  "NVIDIA AI Blog. Nemotron-Labs-Image-30B: Pixel as Code. Open-weight image model; 92.86 GenEval, 97.98 LongTextBench. November 24, 2026.",
+  "Decrypt / aiweekly.co. Character.AI files Chapter 11; Disney $20M stalking-horse; bids due November 24; auction December 1. November 2026.",
+  "CrowdStrike / Bloomberg. CrowdStrike agrees to acquire Zscaler for $43.9B in stock to secure AI agents. November 2026.",
+  "aifundingtracker.com. Altair Semiconductor raises $100M Series A led by Maverick Silicon; ALT1550 edge AI modem for smart glasses. November 26, 2026.",
+  "Stanford / Luma AI. pi-H3 video distillation: 2-step MiniMax H3 at 3.81s/clip on B200 with audio. Weights released Nov 21. November 2026.",
+  "Commerce Department. New AI chip export licensing rule; formally rescinds Biden AI Diffusion Rule. Mid-November 2026.",
+];
+
+const GLOSSARY = [
+  { term: "Decart Optimization Stack", def: "Acquired by Amazon for $7.5B (Nov 24). Software layer making Trainium 2 and AMD GPUs cost-competitive with Nvidia H100s on AI inference. Acquired via Annapurna Labs." },
+  { term: "Nemotron-Labs-Image",       def: "NVIDIA's Nov 24 open-weight image model: 30B total / 3B active MoE; 92.86 GenEval, 97.98 LongTextBench. Requires 4× H100 80GB. 'Pixel as Code' architecture." },
+  { term: "Carbon repricing (Dec 1)",  def: "Gemini 4 Carbon and Argon billing doubles December 1: $2/M → $4/M input. Migrate workloads to Gemini 4 Neon ($3/M, 1M context) before midnight UTC December 1." },
+  { term: "CrowdStrike/Zscaler",       def: "CrowdStrike acquires Zscaler for $43.9B in stock (1.135 CRWD per ZS share) to build an AI agent security platform. Regulatory close ~2027. Reframes enterprise network security as AI agent perimeter." },
+  { term: "ALT1550 (Altair Semi)",     def: "Low-power AI agent modem from Sony spin-off Altair Semiconductor ($100M Series A, Nov 26). Targets smart glasses and wearables; runs AI agents on edge devices; production 2027." },
+  { term: "AI Diffusion Rule",         def: "Biden-era Commerce rule controlling advanced AI chip exports. Formally rescinded mid-November 2026 and replaced with a licensing regime for data centers that could serve restricted entities." },
+  { term: "pi-H3",                     def: "Stanford/Luma AI 2-step distillation of MiniMax H3 (33B → 2-step); generates a 5-sec 1344×768 video with audio in 3.81s on a B200. 2.5× faster than Sol-H3. Released Nov 21." },
+];
+// ─── DESIGN TOKENS ──────────────────────────────────────────────
+const T = {
+  bg:      "#FAFAF7",
+  ink:     "#1A1A1A",
+  mid:     "#5A5A55",
+  faint:   "#8A8678",
+  rule:    "#D8D4C7",
+  accent:  "#C9C4B8",
+  paper:   "#F2EEE3",
+  inkPanel:"#1A1A1A",
+  serif:   "'Source Serif 4', 'Source Serif Pro', Georgia, serif",
+  sans:    "'IBM Plex Sans', system-ui, sans-serif",
+  mono:    "'IBM Plex Mono', ui-monospace, monospace",
+};
+
+// ─── SHARED COMPONENTS ──────────────────────────────────────────
+const Page = ({ children, style }) => (
+  <section className="report-page" style={{
+    width: 794, height: 1123, background: T.bg, color: T.ink,
+    fontFamily: T.sans, fontSize: 11, lineHeight: 1.5,
+    position: "relative", overflow: "hidden", ...style,
+  }}>{children}</section>
+);
+
+const RunningHeader = ({ page }) => (
+  <div style={{
+    position: "absolute", top: 44, left: 56, right: 56,
+    display: "flex", justifyContent: "space-between", alignItems: "baseline",
+    fontFamily: T.sans, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase",
+    color: T.mid, paddingBottom: 12, borderBottom: "1px solid " + T.rule,
+  }}>
+    <span>The AI Brief · {REPORT_META.issue}</span>
+    <span>{REPORT_META.date}</span>
+    <span>{page}</span>
+  </div>
+);
+
+const Footer = ({ page }) => (
+  <div style={{
+    position: "absolute", bottom: 44, left: 56, right: 56,
+    display: "flex", justifyContent: "space-between", alignItems: "baseline",
+    fontFamily: T.sans, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase",
+    color: T.mid, paddingTop: 12, borderTop: "1px solid " + T.rule,
+  }}>
+    <span>The AI Brief</span>
+    <span style={{ fontFamily: T.serif, fontStyle: "italic", letterSpacing: 0, textTransform: "none", fontSize: 10 }}>
+      AI generated by Mukul Dewangan
+    </span>
+    <span>{page}</span>
+  </div>
+);
+
+const PageTitle = ({ eyebrow, title, intro, size = "lg" }) => {
+  const sizes = { lg: { fontSize: 56, lineHeight: 1.0 }, md: { fontSize: 44, lineHeight: 1.02 }, sm: { fontSize: 36, lineHeight: 1.05 } };
+  return (
+    <div style={{ position: "absolute", top: 110, left: 56, right: 56 }}>
+      <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", color: T.mid, textTransform: "uppercase" }}>{eyebrow}</div>
+      <h1 style={{ fontFamily: T.serif, fontWeight: 400, ...sizes[size], letterSpacing: "-0.02em", margin: "10px 0 0", color: T.ink }}>{title}</h1>
+      {intro && <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 16, color: T.mid, marginTop: 16, maxWidth: 560, lineHeight: 1.4 }}>{intro}</div>}
+    </div>
+  );
+};
+
+const SectionHead = ({ children, style }) => (
+  <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 20, color: T.ink, marginBottom: 12, ...style }}>{children}</div>
+);
+
+const WhyItMatters = ({ text, variant = "cream" }) => {
+  if (variant === "cream") return (
+    <div style={{ background: T.paper, padding: "22px 26px" }}>
+      <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.ink }}>Why it matters</div>
+      <div style={{ fontFamily: T.serif, fontSize: 16, lineHeight: 1.45, color: T.ink, marginTop: 10, maxWidth: 580 }}>{text}</div>
+    </div>
+  );
+  return (
+    <div style={{ marginTop: 10, borderLeft: "2px solid " + T.ink, paddingLeft: 12 }}>
+      <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>Why it matters</div>
+      <div style={{ fontFamily: T.serif, fontSize: 12, lineHeight: 1.5, color: T.ink, marginTop: 4 }}>{text}</div>
+    </div>
+  );
+};
+
+// ─── PAGE 01 — COVER ────────────────────────────────────────────
+const CoverViz = () => {
+  const dots = [];
+  let s = 49;
+  const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  for (let i = 0; i < 28; i++) {
+    const a = rnd() * Math.PI * 2;
+    const r = 50 + rnd() * 170;
+    dots.push(<circle key={i} cx={200 + Math.cos(a)*r} cy={200 + Math.sin(a)*r} r={1.3 + rnd()*2.6}
+      fill={i%5===0 ? T.ink : T.mid} opacity={i%5===0 ? 1 : 0.45} />);
+  }
+  return (
+    <svg viewBox="0 0 400 400" style={{ width: "100%", height: "100%" }}>
+      {[70, 115, 160, 200].map(r => <circle key={r} cx={200} cy={200} r={r} fill="none" stroke={T.rule} strokeWidth="0.6" />)}
+      <circle cx={200} cy={200} r={3} fill={T.ink} />
+      {dots}
+    </svg>
+  );
+};
+
+const CoverPage = () => (
+  <Page>
+    <div style={{ position: "absolute", top: 56, left: 56, right: 56, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontFamily: T.sans, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>
+      <span>The AI Brief</span><span>{REPORT_META.issue}</span>
+    </div>
+    <div style={{ position: "absolute", top: 110, left: 56, right: 56 }}>
+      <div style={{ fontFamily: T.serif, fontSize: 80, lineHeight: 0.95, letterSpacing: "-0.02em", fontWeight: 400, color: T.ink }}>The AI<br />Brief.</div>
+      <div style={{ marginTop: 18, fontFamily: T.serif, fontStyle: "italic", fontSize: 18, color: T.mid, maxWidth: 420, lineHeight: 1.35 }}>{REPORT_META.tagline}.</div>
+    </div>
+    <div style={{ position: "absolute", top: 100, right: 56, width: 250, height: 250 }}><CoverViz /></div>
+    <div style={{ position: "absolute", top: 400, left: 56, right: 56, paddingTop: 16, paddingBottom: 16, borderTop: "1px solid " + T.ink, borderBottom: "1px solid " + T.ink, display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14 }}>
+      {HERO_STATS.map((s, i) => (
+        <div key={i} style={{ borderLeft: i===0 ? "none" : "1px solid "+T.rule, paddingLeft: i===0 ? 0 : 14 }}>
+          <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.14em", textTransform: "uppercase", color: T.mid }}>{s.label}</div>
+          <div style={{ fontFamily: T.serif, fontSize: 32, color: T.ink, lineHeight: 1, marginTop: 6 }}>{s.value}</div>
+          <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 6, lineHeight: 1.3 }}>{s.sub}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", top: 560, left: 56, right: 56 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
+        <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.ink }}>Today's headlines</div>
+        <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>{TODAY_HEADLINES.length} signals</div>
+      </div>
+      <div style={{ borderTop: "1.5px solid " + T.ink }}>
+        {TODAY_HEADLINES.map((h, i) => (
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "32px 1fr", gap: 14, padding: "13px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+            <span style={{ fontFamily: T.mono, fontSize: 11, color: T.ink, letterSpacing: "0.06em" }}>{String(i+1).padStart(2,"0")}</span>
+            <span style={{ fontFamily: T.serif, fontSize: 14.5, color: T.ink, lineHeight: 1.4 }}>{h}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div style={{ position: "absolute", bottom: 56, left: 56, right: 56, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontFamily: T.sans, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>
+      <span>{REPORT_META.date}</span><span>{REPORT_META.edition}</span>
+    </div>
+  </Page>
+);
+
+// ─── PAGE 02 — EXECUTIVE SUMMARY ────────────────────────────────
+const ExecSummaryPage = () => (
+  <Page>
+    <RunningHeader page="Page 02" />
+    <PageTitle eyebrow="Section One" title={<>Executive<br />summary.</>} intro="The three themes that frame this week's signals — and the reasoning behind why each belongs on a leadership agenda." />
+    <div style={{ position: "absolute", top: 320, left: 56, display: "flex", gap: 18, fontFamily: T.sans, fontSize: 9.5, color: T.mid, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+      <span>{REPORT_META.audience}</span><span>·</span><span>8 min read</span><span>·</span><span>Curated by the Brief desk</span>
+    </div>
+    <div style={{ position: "absolute", top: 370, left: 56, right: 56, bottom: 100 }}>
+      {EXECUTIVE_THEMES.map((t, i) => (
+        <div key={i} style={{ display: "grid", gridTemplateColumns: "56px 1fr 170px", gap: 24, alignItems: "start", padding: "18px 0", borderTop: "1px solid " + T.rule, borderBottom: i===EXECUTIVE_THEMES.length-1 ? "1px solid "+T.rule : "none" }}>
+          <div style={{ fontFamily: T.serif, fontSize: 34, lineHeight: 1, color: T.ink, fontWeight: 400 }}>{String(i+1).padStart(2,"0")}</div>
+          <div>
+            <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: T.ink, marginBottom: 6 }}>{t.tag}</div>
+            <div style={{ fontFamily: T.serif, fontSize: 14.5, lineHeight: 1.45, color: T.ink, maxWidth: 470 }}>{t.body}</div>
+          </div>
+          {t.stat && (
+            <div style={{ textAlign: "right", borderLeft: "1px solid " + T.rule, paddingLeft: 18 }}>
+              <div style={{ fontFamily: T.serif, fontSize: 28, color: T.ink, lineHeight: 1 }}>{t.stat.v}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 6, lineHeight: 1.4 }}>{t.stat.l}</div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+    <Footer page="02" />
+  </Page>
+);
+
+// ─── PAGE 03 — LEAD STORY ────────────────────────────────────────
+const LeadStoryPage = () => {
+  const s = TOP_STORIES[0];
+  return (
+    <Page>
+      <RunningHeader page="Page 03" />
+      <div style={{ position: "absolute", top: 110, left: 80, right: 80 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>
+          <span>Lead — {s.category}</span><span>{s.read}</span>
+        </div>
+        <h1 style={{ fontFamily: T.serif, fontWeight: 400, fontSize: 44, lineHeight: 1.04, letterSpacing: "-0.02em", margin: "20px 0 0", color: T.ink, maxWidth: 600 }}>{s.headline}.</h1>
+        <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 17, lineHeight: 1.4, color: T.mid, marginTop: 20, maxWidth: 580 }}>{s.deck}</div>
+      </div>
+      <div style={{ position: "absolute", top: 460, left: 80, right: 80 }}><WhyItMatters text={s.matters} /></div>
+      <div style={{ position: "absolute", top: 640, left: 80, right: 80, bottom: 110, fontFamily: T.sans, fontSize: 11.5, lineHeight: 1.65, color: T.ink, maxWidth: 600 }}>
+        {s.body.map((p, i) => <p key={i} style={{ margin: "0 0 14px" }}>{p}</p>)}
+      </div>
+      <Footer page="03" />
+    </Page>
+  );
+};
+
+// ─── PAGE 04 — TOP STORIES ───────────────────────────────────────
+const TopStoriesPage = () => {
+  const more = TOP_STORIES.slice(1);
+  return (
+    <Page>
+      <RunningHeader page="Page 04" />
+      <PageTitle eyebrow="Section Two · More signals" title="Stories of the week." intro="Four more developments that warrant leadership attention this week." size="sm" />
+      <div style={{ position: "absolute", top: 300, left: 56, right: 56, bottom: 96, display: "flex", flexDirection: "column", borderTop: "1.5px solid " + T.ink, overflow: "hidden" }}>
+        {more.map((s, i) => (
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "40px 1fr 250px", gap: 24, alignItems: "start", padding: "20px 0", borderBottom: "1px solid " + T.rule }}>
+            <div style={{ fontFamily: T.serif, fontSize: 26, lineHeight: 1, color: T.ink }}>{s.rank}</div>
+            <div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: T.mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: T.mid, marginBottom: 8 }}>
+                <span>{s.category}</span><span>{s.read}</span>
+              </div>
+              <div style={{ fontFamily: T.serif, fontSize: 16, lineHeight: 1.3, color: T.ink }}>{s.headline}.</div>
+              <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 12.5, color: T.mid, marginTop: 8, lineHeight: 1.5, maxWidth: 430 }}>{s.deck}</div>
+            </div>
+            <div><WhyItMatters text={s.matters} variant="inline" /></div>
+          </div>
+        ))}
+      </div>
+      <Footer page="04" />
+    </Page>
+  );
+};
+
+// ─── PAGE 05 — FRONTIER MODELS ───────────────────────────────────
+const FrontierModelsPage = () => (
+  <Page>
+    <RunningHeader page="Page 05" />
+    <PageTitle eyebrow="Section Three · Frontier models" title="Labs, in their own words." intro="Per-lab summary of the week's model and capability developments — the commercial map of the frontier." size="sm" />
+    <div style={{ position: "absolute", top: 268, left: 56, right: 56, bottom: 88, display: "flex", flexDirection: "column", borderTop: "1.5px solid " + T.ink, overflow: "hidden" }}>
+      {FRONTIER_LABS.map((l, i) => (
+        <div key={i} style={{ display: "grid", gridTemplateColumns: "190px 1fr", gap: 28, alignItems: "start", padding: "20px 0", borderBottom: "1px solid " + T.rule }}>
+          <div style={{ overflow: "hidden" }}>
+            <div style={{ fontFamily: T.serif, fontSize: 18, color: T.ink, lineHeight: 1.1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{l.lab}</div>
+            <div style={{ fontFamily: T.mono, fontSize: 9, color: T.mid, letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 5, lineHeight: 1.35 }}>{l.tag}</div>
+          </div>
+          <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", overflow: "hidden" }}>
+            {l.items.map((it, j) => (
+              <li key={j} style={{ display: "grid", gridTemplateColumns: "10px 1fr", gap: 10, padding: "3px 0", fontFamily: T.sans, fontSize: 10.5, color: T.ink, lineHeight: 1.5 }}>
+                <span style={{ color: T.mid, fontFamily: T.mono, fontSize: 9, paddingTop: 2 }}>·</span>
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <Footer page="05" />
+  </Page>
+);
+
+// ─── PAGE 06 — BENCHMARKS + DEV TOOLS ───────────────────────────
+const BenchmarksDevToolsPage = () => (
+  <Page>
+    <RunningHeader page="Page 06" />
+    <PageTitle eyebrow="Section Four · Benchmarks & developer tools" title="The frontier, head-to-head." size="sm" />
+    <div style={{ position: "absolute", top: 250, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 18 }}>
+      <section style={{ flex: "5 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 8 }}>{BENCHMARK_TABLE.caption}</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", padding: "8px 0", borderBottom: "1px solid " + T.rule, fontFamily: T.mono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: T.mid }}>
+            {BENCHMARK_TABLE.models.map((m, i) => <span key={i} style={{ textAlign: i===0 ? "left" : "right" }}>{m}</span>)}
+          </div>
+          {BENCHMARK_TABLE.rows.map((row, i) => {
+            const [name, a, b] = row;
+            const numA = parseFloat(a), numB = parseFloat(b);
+            const aBold = !isNaN(numA) && !isNaN(numB) && numA < numB;
+            const bBold = !isNaN(numA) && !isNaN(numB) && numB < numA;
+            return (
+              <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", padding: "8px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+                <span style={{ fontFamily: T.serif, fontSize: 12.5, color: T.ink }}>{name}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 12.5, textAlign: "right", color: aBold ? T.ink : T.mid, fontWeight: aBold ? 500 : 400 }}>{a}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 12.5, textAlign: "right", color: bBold ? T.ink : T.mid, fontWeight: bBold ? 500 : 400 }}>{b}</span>
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ marginTop: 8, fontFamily: T.serif, fontStyle: "italic", fontSize: 11, color: T.mid, lineHeight: 1.4 }}>{BENCHMARK_TABLE.footnote}</div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Developer tools — week-in-progress</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {DEV_TOOLS.map((tl, i) => (
+            <div key={i} style={{ padding: "10px 0", borderTop: "1px solid " + T.rule, overflow: "hidden" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                <span style={{ fontFamily: T.serif, fontSize: 14.5, color: T.ink }}>{tl.tool}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 8.5, color: T.mid, letterSpacing: "0.1em", textTransform: "uppercase" }}>Upd. {tl.updated}</span>
+              </div>
+              <ul style={{ margin: "5px 0 0", paddingLeft: 0, listStyle: "none" }}>
+                {tl.bullets.map((b, j) => (
+                  <li key={j} style={{ display: "grid", gridTemplateColumns: "10px 1fr", gap: 8, fontSize: 9.5, color: T.ink, lineHeight: 1.45, padding: "2px 0" }}>
+                    <span style={{ color: T.mid, fontFamily: T.mono, paddingTop: 1 }}>·</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="06" />
+  </Page>
+);
+
+// ─── PAGE 07 — RESEARCH ──────────────────────────────────────────
+const ResearchPage = () => (
+  <Page>
+    <RunningHeader page="Page 07" />
+    <PageTitle eyebrow="Section Five · Research" title="Papers and findings." intro="What the academic literature and the major AI indices added this week." size="sm" />
+    <div style={{ position: "absolute", top: 290, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 16 }}>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Notable research</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {RESEARCH.map((r, i) => (
+            <div key={i} style={{ padding: "10px 0", borderBottom: "1px solid " + T.rule, overflow: "hidden" }}>
+              <div style={{ fontFamily: T.serif, fontSize: 14, color: T.ink, lineHeight: 1.3 }}>{r.title}</div>
+              <div style={{ fontFamily: T.mono, fontSize: 8.5, color: T.mid, letterSpacing: "0.08em", textTransform: "uppercase", marginTop: 3 }}>{r.source}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, marginTop: 5, lineHeight: 1.5 }}>{r.summary}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "4 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>AI Index — key findings this week</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {INDEX_FINDINGS.map((f, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "170px 1fr", gap: 20, padding: "8px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+              <div style={{ fontFamily: T.mono, fontSize: 9.5, color: T.ink, letterSpacing: "0.12em", textTransform: "uppercase" }}>{f.metric}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 10, color: T.ink, lineHeight: 1.5 }}>{f.body}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="07" />
+  </Page>
+);
+
+// ─── PAGE 08 — FUNDING ───────────────────────────────────────────
+const FundingPage = () => (
+  <Page>
+    <RunningHeader page="Page 08" />
+    <PageTitle eyebrow="Section Six · Capital" title="The funding landscape." size="sm" />
+    <div style={{ position: "absolute", top: 240, left: 56, right: 56, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18, borderTop: "1px solid " + T.ink, borderBottom: "1px solid " + T.ink, padding: "20px 0" }}>
+      {FUNDING_HERO.map((h, i) => (
+        <div key={i} style={{ borderLeft: i===0 ? "none" : "1px solid "+T.rule, paddingLeft: i===0 ? 0 : 18 }}>
+          <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: T.mid }}>{h.l}</div>
+          <div style={{ fontFamily: T.serif, fontSize: 36, color: T.ink, lineHeight: 1, marginTop: 8 }}>{h.v}</div>
+          <div style={{ fontFamily: T.sans, fontSize: 10, color: T.mid, marginTop: 6, lineHeight: 1.3 }}>{h.n}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", top: 410, left: 56, right: 56 }}>
+      <SectionHead>Mega rounds &amp; strategic bets</SectionHead>
+      <div style={{ borderTop: "1.5px solid " + T.ink }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 0.7fr 1.2fr 1.4fr 1.7fr", gap: 14, padding: "8px 0", borderBottom: "1px solid " + T.rule, fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.12em", textTransform: "uppercase", color: T.mid }}>
+          <span>Company</span><span>Round</span><span>Amount</span><span>Lead</span><span>Valuation</span><span>Note</span>
+        </div>
+        {MEGA_ROUNDS.map((m, i) => (
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 0.7fr 1.2fr 1.4fr 1.7fr", gap: 14, padding: "10px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+            <span style={{ fontFamily: T.serif, fontSize: 13, color: T.ink }}>{m.co}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid }}>{m.round}</span>
+            <span style={{ fontFamily: T.mono, fontSize: 11, color: T.ink }}>{m.amount}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, lineHeight: 1.4 }}>{m.lead}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.4 }}>{m.val}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.4 }}>{m.note}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <Footer page="08" />
+  </Page>
+);
+
+// ─── PAGE 09 — ENTERPRISE · ROBOTICS · POLICY ───────────────────
+const EnterprisePolicyPage = () => (
+  <Page>
+    <RunningHeader page="Page 09" />
+    <PageTitle eyebrow="Section Seven · Industry · Robotics · Policy" title="Where the rules and runways meet." size="sm" />
+    <div style={{ position: "absolute", top: 260, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 14 }}>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Enterprise &amp; industry moves</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {ENTERPRISE_MOVES.map((c, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "170px 1fr", gap: 18, padding: "7px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+              <span style={{ fontFamily: T.serif, fontSize: 12.5, color: T.ink, lineHeight: 1.25 }}>{c.co}</span>
+              <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.45 }}>{c.move}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Robotics &amp; science</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {ROBOTICS_SCIENCE.map((r, i) => (
+            <div key={i} style={{ padding: "8px 0", borderBottom: "1px solid " + T.rule, overflow: "hidden" }}>
+              <div style={{ fontFamily: T.serif, fontSize: 13, color: T.ink, lineHeight: 1.25 }}>{r.title}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 3, lineHeight: 1.45 }}>{r.note}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Regulatory &amp; policy</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {REGULATORY.map((r, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "120px 1fr 100px", gap: 16, padding: "8px 0", borderBottom: "1px solid " + T.rule, alignItems: "start" }}>
+              <div style={{ fontFamily: T.mono, fontSize: 9, color: T.ink, letterSpacing: "0.1em", textTransform: "uppercase" }}>{r.region}</div>
+              <div style={{ overflow: "hidden" }}>
+                <div style={{ fontFamily: T.serif, fontSize: 12.5, color: T.ink, lineHeight: 1.3 }}>{r.item}</div>
+                <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 3, lineHeight: 1.4 }}>{r.summary}</div>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.1em", textTransform: "uppercase", color: T.mid }}>Impact</div>
+                <div style={{ fontFamily: T.serif, fontSize: 12, color: T.ink, marginTop: 2 }}>{r.impact}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="09" />
+  </Page>
+);
+
+// ─── PAGE 10 — VOICES · PULSE · WATCH ──────────────────────────
+const VoicesWatchPage = () => (
+  <Page>
+    <RunningHeader page="Page 10" />
+    <PageTitle eyebrow="Section Eight · Voices · Pulse · Watch" title="What the field is saying." size="sm" />
+    <div style={{ position: "absolute", top: 250, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 16 }}>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 8 }}>Thought leader pulse</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {THOUGHT_LEADERS.map((q, i) => (
+            <div key={i} style={{ border: "1px solid " + T.rule, padding: "12px 14px 14px", background: T.bg, overflow: "hidden" }}>
+              <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 13, lineHeight: 1.4, color: T.ink }}>"{q.quote}"</div>
+              <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.12em", textTransform: "uppercase", color: T.mid, marginTop: 8 }}>— {q.name} · {q.affiliation}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9, color: T.mid, marginTop: 3, lineHeight: 1.4 }}>{q.context}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Community pulse</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {COMMUNITY_PULSE.map((p, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "170px 1fr", gap: 18, padding: "6px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+              <span style={{ fontFamily: T.mono, fontSize: 9, color: T.ink, letterSpacing: "0.08em", textTransform: "uppercase" }}>{p.source}</span>
+              <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.5 }}>{p.theme}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>What to watch</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14, borderTop: "1.5px solid " + T.ink, paddingTop: 10, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {WHAT_TO_WATCH.map((w, i) => (
+            <div key={i} style={{ overflow: "hidden" }}>
+              <div style={{ fontFamily: T.mono, fontSize: 8.5, color: T.ink, letterSpacing: "0.1em", textTransform: "uppercase" }}>{w.when}</div>
+              <div style={{ fontFamily: T.serif, fontSize: 12, color: T.ink, lineHeight: 1.25, marginTop: 5 }}>{w.title}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 8.5, color: T.mid, marginTop: 5, lineHeight: 1.45 }}>{w.body}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="10" />
+  </Page>
+);
+
+// ─── PAGE 11 — SOURCES + GLOSSARY ───────────────────────────────
+const ClosingPage = () => (
+  <Page>
+    <RunningHeader page="Page 11" />
+    <PageTitle eyebrow="End matter" title={<>Sources &amp;<br />glossary.</>} intro="The reading list, the working vocabulary, and where this issue ends." />
+    <div style={{ position: "absolute", top: 430, left: 56, right: 56, bottom: 130, display: "flex", flexDirection: "column", gap: 18 }}>
+      <section style={{ flex: "5 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Sources</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {SOURCES.map((s, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "30px 1fr", gap: 8, padding: "6px 0", borderBottom: "1px solid " + T.rule, fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.45 }}>
+              <span style={{ fontFamily: T.mono, color: T.mid }}>{String(i+1).padStart(2,"0")}</span>
+              <span>{s}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "4 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Glossary</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {GLOSSARY.map((g, i) => (
+            <div key={i} style={{ padding: "6px 0", borderBottom: "1px solid " + T.rule, overflow: "hidden" }}>
+              <span style={{ fontFamily: T.serif, fontSize: 11.5, color: T.ink }}>{g.term}.{" "}</span>
+              <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, lineHeight: 1.45 }}>{g.def}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <div style={{ position: "absolute", bottom: 90, left: 56, right: 56, textAlign: "center", fontFamily: T.serif, fontStyle: "italic", fontSize: 13, color: T.mid }}>
+      ✦ End of {REPORT_META.issue} · {REPORT_META.date} ✦
+    </div>
+    <Footer page="11" />
+  </Page>
+);
+
+// ─── PAGE REGISTRY ───────────────────────────────────────────────
+const PAGES = [
+  { key: "cover",           label: "01 · Cover",                          Comp: CoverPage },
+  { key: "exec-summary",    label: "02 · Executive Summary",              Comp: ExecSummaryPage },
+  { key: "lead-story",      label: "03 · Lead Story",                     Comp: LeadStoryPage },
+  { key: "top-stories",     label: "04 · Top Stories",                    Comp: TopStoriesPage },
+  { key: "frontier-models", label: "05 · Frontier Models",                Comp: FrontierModelsPage },
+  { key: "benchmarks",      label: "06 · Benchmarks & Dev Tools",         Comp: BenchmarksDevToolsPage },
+  { key: "research",        label: "07 · Research",                       Comp: ResearchPage },
+  { key: "funding",         label: "08 · Funding",                        Comp: FundingPage },
+  { key: "enterprise",      label: "09 · Enterprise · Robotics · Policy", Comp: EnterprisePolicyPage },
+  { key: "voices",          label: "10 · Voices · Pulse · Watch",         Comp: VoicesWatchPage },
+  { key: "closing",         label: "11 · Sources · Glossary",             Comp: ClosingPage },
+];
+
+// ─── APP ROOT ────────────────────────────────────────────────────
+const { useState, useEffect } = React;
+
+function App() {
+  const [active, setActive] = useState("cover");
+
+  useEffect(() => {
+    const nav = document.getElementById("nav-bar");
+    if (!nav) return;
+    nav.innerHTML = "";
+    PAGES.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "nav-btn" + (p.key === active ? " active" : "");
+      btn.textContent = p.label;
+      btn.onclick = () => {
+        setActive(p.key);
+        const el = document.getElementById("page-" + p.key);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      nav.appendChild(btn);
+    });
+  });
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 120;
+      let current = PAGES[0].key;
+      PAGES.forEach(p => {
+        const el = document.getElementById("page-" + p.key);
+        if (el && el.offsetTop <= scrollY) current = p.key;
+      });
+      if (current !== active) setActive(current);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [active]);
+
+  return (
+    <div id="report-root">
+      {PAGES.map(p => (
+        <div id={"page-" + p.key} key={p.key}>
+          <p.Comp />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+ReactDOM.render(<App />, document.getElementById("report-root"));
+</script>
+</body>
+</html>

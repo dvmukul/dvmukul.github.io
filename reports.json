@@ -1,5 +1,11 @@
 [
   {
+    "title": "The AI Brief — Vol. 02, Issue 49",
+    "date": "2026-11-30",
+    "summary": "Amazon acquires Decart AI's chip optimization stack for a reported $7.5B to make Trainium 2 competitive with Nvidia on inference, NVIDIA's board reverses itself and reinstates Jensen Huang as CEO, and CrowdStrike agrees to buy Zscaler for $43.9B to secure AI agents. Also: Character.AI heads to a December 1 bankruptcy auction with a $20M Disney stalking-horse bid, NVIDIA publishes the open-weight Nemotron-Labs-Image-30B (92.86 GenEval), Claude Sonnet 4.5 and OpenAI Agent Builder retire November 30, and Gemini 4 Carbon pricing doubles December 1.",
+    "filename": "AI-Report-2026-11-30.html"
+  },
+  {
     "title": "The AI Brief — Vol. 02, Issue 48",
     "date": "2026-11-23",
     "summary": "Anthropic lists on Nasdaq as ANT at $83/share ($1.8T, the largest AI IPO on record), closing day 1 at $111 (+34%) before falling 9% on day 2 as the Nasdaq AI sub-index drops 5.2%; its S-1 shows $65B ARR and a 73% fall in per-token inference cost over 24 months. NVIDIA reports $115.8B Q3 revenue (+103%) with a $130B Q4 guide and the board rules out Jensen Huang's return, while Google's Gemini 4 Neon ($3/M, 1M context) and OpenAI's GPT-6.2 Astra (20% price cut to $8/M) launch the same day. Also: DeepSeek closes a $15B round from Tencent and CATL at ~$60B, Sierra raises $1.75B at $30B, and a UN CCW draft would ban autonomous lethal weapons without human control by 2028.",
