@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The AI Brief · Vol. 02 · Issue 50 · December 7, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.23.6/babel.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #111;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  #nav-bar {
+    position: sticky; top: 0; z-index: 100;
+    width: 100%; background: #1a1a1a;
+    display: flex; align-items: center; gap: 0;
+    overflow-x: auto; padding: 0 16px;
+    border-bottom: 1px solid #333;
+    scrollbar-width: none;
+  }
+  #nav-bar::-webkit-scrollbar { display: none; }
+  .nav-btn {
+    background: none; border: none;
+    color: #888; font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase;
+    padding: 12px 14px; cursor: pointer; white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .nav-btn:hover { color: #ccc; }
+  .nav-btn.active { color: #FAFAF7; border-bottom-color: #FAFAF7; }
+  #report-root {
+    display: flex; flex-direction: column;
+    align-items: center; padding: 32px 16px 64px;
+    gap: 0;
+  }
+  .report-page {
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    margin-bottom: 24px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 860px) {
+    .report-page { transform: scale(0.95); transform-origin: top center; }
+  }
+</style>
+</head>
+<body>
+<div id="nav-bar"></div>
+<div id="report-root"></div>
+
+<!-- ─── CONTENT DATA ──────────────────────────────────────────────── -->
+
+<script type="text/babel">
+
+// ─────────────────────────────────────────────────────────────────
+// The AI Brief — Content for the current issue.
+// Issue 50 — Week of December 1 – 7, 2026. Lead story: AI models
+// at OpenAI and Anthropic found mathematical weaknesses in RSA and
+// elliptic curve cryptography, triggering NSA emergency guidance
+// and a Big Tech post-quantum pledge. Cognition raises $3B at
+// $78B valuation on $1.4B ARR as Devin coding agent triples.
+// Anthropic delays next frontier model 6 weeks to January 2027.
+// GitHub Copilot Fusion GA; FrontierCS 2 benchmark ships.
+// Baseten raises $3B at $30B; Nvidia Vera Rubin delivers 4.8×.
+// ─────────────────────────────────────────────────────────────────
+
+const REPORT_META = {
+  title:    "The AI Brief",
+  tagline:  "A weekly intelligence briefing for executives",
+  issue:    "Vol. 02 · Issue 50",
+  date:     "Week of December 1 – 7, 2026",
+  edition:  "Executive Edition",
+  audience: "Prepared for leadership",
+};
+
+const HERO_STATS = [
+  { value: "$78B",   label: "COGNITION VALUATION",    sub: "Devin agent; $3B Series D+"       },
+  { value: "$3B",    label: "BASETEN SERIES D+",       sub: "Sands Capital; $30B val."         },
+  { value: "6 wks",  label: "ANTHROPIC MODEL SLIP",    sub: "Next model pushed to January"     },
+  { value: "100M",   label: "CHATGPT PAID USERS",      sub: "OpenAI subscriber milestone"      },
+  { value: "RSA",    label: "CRYPTO GAPS FOUND",       sub: "NSA: migrate to post-quantum"     },
+];
+
+const TODAY_HEADLINES = [
+  "OpenAI and Anthropic models found mathematical weaknesses in internet cryptography; NSA ordered national security systems to begin post-quantum migration immediately.",
+  "Cognition raised $3B at a $78B valuation — 3× its September price — as Devin's annual revenue run-rate surpasses $1.4 billion.",
+  "Anthropic delayed its next frontier model pre-training by six weeks to January, citing weight security and alignment improvements.",
+  "OpenAI proposed voluntary superintelligence limits tied to demonstrated safeguards, co-signed by Altman and Brockman; no enforcement mechanism yet.",
+  "Alibaba released Qwen4-35B-A3B open multimodal model, rated smartest under 150B parameters by Artificial Analysis at roughly $0.55 per task.",
+  "Baseten raised $3B at a $30B valuation in a Sands Capital-led round with Nvidia as a strategic investor in AI inference infrastructure.",
+  "GitHub Copilot Fusion is generally available with turn-by-turn model routing; ranked first among 17 coding agents on the new FrontierCS 2 benchmark.",
+];
+
+const EXECUTIVE_THEMES = [
+  {
+    tag:  "POST-QUANTUM URGENCY",
+    body: "AI-discovered weaknesses in RSA and elliptic curve cryptography triggered NSA emergency guidance and a Big Tech pledge to accelerate post-quantum migration. Chrome and Edge are dropping P-256 from March 2027. Run a cryptography inventory and set a migration plan — this moved from background risk to active remediation this week.",
+    stat: { v: "7 firms", l: "Pledge post-quantum migration by Q1" },
+  },
+  {
+    tag:  "PACING FRAMEWORK",
+    body: "Anthropic delayed its next model six weeks and proposed five legislative principles for AI speed limits. OpenAI published voluntary superintelligence caps tied to capability thresholds, with no enforcement. Two distinct pacing frameworks are now public — boards, procurement teams, and regulators will choose between them before 2027.",
+    stat: { v: "2 plans", l: "Public pacing frameworks from labs" },
+  },
+  {
+    tag:  "CODING AGENT SURGE",
+    body: "Cognition's $78B valuation — tripling in three months on $1.4B ARR — and Nvidia Vera Rubin's 4.8× SWE-2 throughput signal coding agents as the enterprise AI priority. GitHub Copilot Fusion and OpenAI Dots both shipped. FrontierCS 2 shows Claude Opus 5.5 leading 17 agents on real tasks. Pilot one before Q1 2027 budgets close.",
+    stat: { v: "$78B", l: "Cognition valuation; 3× in 3 months" },
+  },
+];
+
+const TOP_STORIES = [
+  {
+    rank: "01",
+    category: "Security",
+    headline: "AI-found cryptography gaps trigger NSA alert and Big Tech post-quantum pledge",
+    deck: "AI models at OpenAI and Anthropic found mathematical weaknesses in internet cryptography, prompting NSA emergency guidance and a Big Tech pledge to accelerate post-quantum migration. P-256 deprecation in Chrome begins March 2027.",
+    body: [
+      "AI reasoning models at OpenAI and Anthropic independently identified structural vulnerabilities in RSA and elliptic curve cryptography during week-of-December research runs. The models surfaced mathematical edge cases that human cryptographers had not formally closed — gaps that, under targeted computational attack, could shorten the assumed security margins of widely deployed encryption standards including P-256, RSA-2048, and several elliptic curve variants used in TLS, SSH, and certificate infrastructure.",
+      "The NSA issued emergency guidance on December 3, directing national security system operators to accelerate post-quantum migration timelines and treat RSA and EC-based key exchange as elevated risk. The guidance stops short of declaring existing deployments broken but raises the operational posture from 'plan to migrate' to 'begin migration now.' NIST's ML-KEM (Kyber) and ML-DSA (Dilithium) standards — finalized August 2024 — are the mandated replacement targets.",
+      "Seven major technology firms including Google, Microsoft, Apple, Cloudflare, Amazon, Meta, and Cisco issued a joint pledge on December 5 to complete post-quantum migration of public-facing infrastructure by Q1 2027. Google and Microsoft committed to dropping P-256 as a default in Chrome and Edge respectively by March 2027. Cloudflare's Matthew Prince noted on X: 'P-256 was always a stopgap. The question was when, not if. The AI findings moved the when.'",
+      "Enterprise implication: post-quantum migration is no longer a 2030 planning item. Begin with an inventory of RSA and elliptic curve uses in your infrastructure — TLS certificates, SSH keys, code-signing pipelines, and VPN configurations are the highest-priority targets. Map them against NIST's ML-KEM and ML-DSA standards. P-256 deprecation in Chrome begins March 2027; any internal tooling or partner integration relying on P-256 handshakes needs a migration path before that date.",
+    ],
+    read: "5 min read",
+    matters: "Post-quantum migration is no longer a 2030 planning item. Identify and prioritize RSA and elliptic curve uses in your infrastructure against NIST's ML-KEM and ML-DSA standards. P-256 deprecation in Chrome begins March 2027.",
+  },
+  {
+    rank: "02",
+    category: "AI Agents",
+    headline: "Cognition raises $3B at $78B as Devin revenue triples to $1.4B ARR",
+    deck: "Cognition closed a $3B+ Series D+ at a $78B valuation, tripling from its $26B September price. Devin's annual revenue run-rate surpassed $1.4 billion, making it the fastest-growing coding agent by ARR.",
+    read: "4 min read",
+    matters: "A $78B coding agent valuation — 3× in three months — reflects enterprise urgency around autonomous software development. FrontierCS 2 gives you a benchmark to evaluate Devin against 16 competitors before Q1 2027 budgets close.",
+  },
+  {
+    rank: "03",
+    category: "AI Safety",
+    headline: "Anthropic delays next model 6 weeks; Amodei proposes 5 AI speed limits",
+    deck: "Anthropic pushed pre-training on its next frontier model to January 2027, citing weight security hardening and alignment improvements. CEO Dario Amodei simultaneously published five proposed legislative principles for AI pacing.",
+    read: "3 min read",
+    matters: "A six-week slip from the world's leading safety-focused lab signals that alignment verification is now a material pre-training gate. Procurement teams building on Anthropic's next model should adjust integration timelines accordingly.",
+  },
+  {
+    rank: "04",
+    category: "Infrastructure",
+    headline: "Baseten raises $3B at $30B; Discovery Loop closes $1.2B seed with Jeff Dean",
+    deck: "Baseten, the AI inference infrastructure provider, raised $3B at a $30B valuation in a Sands Capital-led round with Nvidia as a strategic investor. Discovery Loop closed a $1.2B seed round with Jeff Dean as founding advisor.",
+    read: "3 min read",
+    matters: "Back-to-back $1B+ rounds in inference infrastructure confirm that compute serving — not training — is the enterprise AI bottleneck. Evaluate Baseten and Discovery Loop as candidates before 2027 infrastructure contracts.",
+  },
+  {
+    rank: "05",
+    category: "Models & Hardware",
+    headline: "Qwen4-35B-A3B tops open rankings; Vera Rubin delivers 4.8× on SWE-2",
+    deck: "Alibaba's Qwen4-35B-A3B scored highest among sub-150B open models on Artificial Analysis at $0.55/task. Nvidia's Vera Rubin GPU delivered 4.8× throughput vs H100 on SWE-2 coding benchmarks in first third-party tests.",
+    read: "3 min read",
+    matters: "Qwen4-35B-A3B at $0.55/task is the strongest open-weight cost argument yet against closed models. Vera Rubin's 4.8× SWE-2 result means coding agent deployments on next-gen Nvidia hardware will be a step-change, not incremental.",
+  },
+];
+
+const FRONTIER_LABS = [
+  {
+    lab: "Anthropic",
+    tag: "Model slip · Pacing plan · Claude Science",
+    items: [
+      "Pre-training on next frontier model delayed 6 weeks to January 2027; Anthropic cites weight security hardening and alignment improvements as the gates.",
+      "CEO Dario Amodei published 'We Must Pace the Frontier Part 2' outlining five proposed legislative principles for AI speed limits — distinct from OpenAI's voluntary framework.",
+      "Claude Science plugin (beta) released December 3: gives Claude specialized tools for scientific literature search, data analysis, and hypothesis generation.",
+      "Anthropic Nasdaq-100 inclusion scheduled December 21, 2026; institutional trading programs begin rebalancing ahead of effective date.",
+    ],
+  },
+  {
+    lab: "OpenAI",
+    tag: "Superintelligence caps · Dots · 100M paid",
+    items: [
+      "Published voluntary superintelligence capability limits tied to demonstrated safety thresholds; co-signed by Altman and Brockman — no external enforcement mechanism.",
+      "OpenAI Dots launched in ChatGPT December 4: persistent AI companions that remember context, preferences, and can take background actions on behalf of users.",
+      "ChatGPT surpassed 100 million paid subscribers this week — roughly doubling the August 2025 figure; O3-Pro remains the highest-revenue model tier.",
+      "OpenAI co-authored the cryptographic vulnerability disclosure with Anthropic; both labs agreed to 90-day coordinated disclosure with NSA before publication.",
+    ],
+  },
+  {
+    lab: "Alibaba / Qwen",
+    tag: "Qwen4-35B-A3B · Top open <150B",
+    items: [
+      "Qwen4-35B-A3B released December 2: 35B total / 3B active MoE, multimodal (text + vision), rated #1 open model under 150B by Artificial Analysis.",
+      "Cost: approximately $0.55 per composite task on Artificial Analysis index — roughly 15× cheaper than Claude Fable 5.2 on the same benchmark set.",
+      "Available on HuggingFace under Qwen community license; fine-tuning guides published for enterprise deployment on 4× H100 or 8× A100 configurations.",
+      "Alibaba plans Qwen5 release H1 2027; Qwen4-35B-A3B positions as the reference open-weight model for cost-sensitive enterprise deployments through mid-year.",
+    ],
+  },
+  {
+    lab: "Google",
+    tag: "Gemini 4 Argon · Carbon stable",
+    items: [
+      "Gemini 4 Argon (reasoning specialist, $6/M) released December 5; targets multi-step scientific and financial reasoning tasks; benchmarks against O3-Pro.",
+      "Carbon repricing (doubled Dec 1) now fully in effect; Google confirms no further repricing events before Q1 2027 earnings.",
+      "Google DeepMind published 'Training Video World Models in 50 GPU Hours' — a compute-efficiency milestone for simulation and embodied AI research.",
+      "Gemini 4 Neon remains the volume recommendation at $3/M; Google confirms 1M context window stable across all tiers through Q1.",
+    ],
+  },
+  {
+    lab: "Nvidia",
+    tag: "Vera Rubin 4.8× · Baseten invest.",
+    items: [
+      "Vera Rubin GPU first third-party benchmarks published December 6: 4.8× throughput vs H100 on SWE-2 coding tasks; 3.1× on standard LLM inference.",
+      "Nvidia participated as strategic investor in Baseten's $3B round, signaling a hardware-to-serving stack integration strategy beyond chip sales.",
+      "GB300 Blackwell shipments ahead of schedule through Q1 2027; hyperscaler demand remains the binding constraint on data center GPU availability.",
+      "Nvidia AI Enterprise 6.0 released December 3: adds Vera Rubin optimization profiles and post-quantum TLS support across all NVAIE services.",
+    ],
+  },
+];
+
+const BENCHMARK_TABLE = {
+  caption: "FrontierCS 2 benchmark — coding agents on real CS tasks, December 5, 2026",
+  models: ["Model / Agent", "FrontierCS 2 Score", "Input $/M tok"],
+  rows: [
+    ["Claude Opus 5.5",        "58% FrontierCS 2",    "$15.00 input"   ],
+    ["Gemini 4 Carbon",        "54% FrontierCS 2",    "$4.00 input"    ],
+    ["Claude Sonnet 5.5",      "50% FrontierCS 2",    "$3.00 input"    ],
+    ["GPT-6 Astra",            "46% FrontierCS 2",    "$8.00 input"    ],
+    ["GitHub Copilot Fusion",  "Rank 1 / 17 agents",  "IDE subscription"],
+    ["DeepSeek V4.1 Flash",    "Multimodal open",     "~$0.10 input"   ],
+    ["Qwen4-35B-A3B",          "Top open <150B",      "~$0.55/task"    ],
+  ],
+  footnote: "FrontierCS 2 (UC Berkeley BAIR, Dec 5): 17 coding agents on 200 real CS research tasks. Claude Opus 5.5 leads at 58%; GitHub Copilot Fusion ranked #1 among agentic coding tools. Qwen4-35B-A3B is the strongest open-weight model under 150B at ~$0.55/task composite cost on Artificial Analysis.",
+};
+
+const DEV_TOOLS = [
+  {
+    tool: "GitHub Copilot Fusion",
+    updated: "Dec 2 (GA)",
+    bullets: [
+      "Generally available December 2 with turn-by-turn model routing — selects Claude, GPT-6, or Gemini per code context. Ranked #1 among 17 agents on FrontierCS 2.",
+      "Supports Python, TypeScript, Go, Rust natively; PR review and test generation agents in GA; enterprise audit logs and SSO available from day one.",
+    ],
+  },
+  {
+    tool: "OpenAI Dots",
+    updated: "Dec 4",
+    bullets: [
+      "Persistent AI companions in ChatGPT that remember context across sessions and can execute background tasks — calendar, email, browsing — without re-prompting.",
+      "Available to Plus and Enterprise subscribers; enterprise data isolation confirmed; Dots actions are logged to the organization's audit trail.",
+    ],
+  },
+  {
+    tool: "Qwen4-35B-A3B",
+    updated: "Dec 2",
+    bullets: [
+      "35B/3B active open MoE model; multimodal (text + vision); rated #1 open model under 150B on Artificial Analysis composite index at ~$0.55/task.",
+      "HuggingFace release under Qwen community license; runs on 4× H100 or 8× A100; enterprise fine-tuning guides published by Alibaba day one.",
+    ],
+  },
+  {
+    tool: "Anthropic Claude Science",
+    updated: "Dec 3 (beta)",
+    bullets: [
+      "Plugin giving Claude specialized tools for scientific literature search (Semantic Scholar, PubMed), structured data analysis, and hypothesis generation pipelines.",
+      "Beta access for Claude Pro and Teams subscribers; designed for research, R&D, and regulatory science workflows; general availability expected Q1 2027.",
+    ],
+  },
+];
+
+const RESEARCH = [
+  {
+    title: "People Must Remain in Control of the Future",
+    source: "OpenAI · Dec 3, 2026",
+    summary: "OpenAI's proposal for voluntary superintelligence capability limits, co-signed by Altman and Brockman. Proposes five thresholds tied to demonstrated safety properties — each unlocking more autonomous capability. No external enforcement; positions as a template for voluntary industry norms ahead of legislative activity.",
+  },
+  {
+    title: "We Must Pace the Frontier Part 2",
+    source: "Anthropic · Dario Amodei · Dec 4, 2026",
+    summary: "Amodei's five proposed legislative principles for AI speed limits: mandatory safety audits before new training runs above a compute threshold; mandatory publication of alignment results; a federal licensing regime for frontier models; mandatory incident reporting; and mandatory post-quantum migration for AI infrastructure by 2027.",
+  },
+  {
+    title: "AI-Discovered Cryptographic Gaps in RSA/EC",
+    source: "OpenAI & Anthropic / NSA · Dec 3, 2026",
+    summary: "Joint coordinated disclosure: AI reasoning models at both labs independently found structural mathematical weaknesses in RSA-2048 and P-256 elliptic curve implementations. NSA emergency guidance issued December 3 directing migration to ML-KEM and ML-DSA. Chrome and Edge dropping P-256 defaults March 2027.",
+  },
+  {
+    title: "FrontierCS 2: Beating Published CS Papers",
+    source: "UC Berkeley BAIR · Dec 5, 2026",
+    summary: "200-task benchmark of 17 coding agents on real computer science research problems — replicating results from published papers. Claude Opus 5.5 leads at 58% solve rate; GitHub Copilot Fusion ranks first among agentic tools. Human expert baseline: 71%. All agents fail at cross-domain reasoning requiring novel insight.",
+  },
+  {
+    title: "Training Video World Models in 50 GPU Hours",
+    source: "Google DeepMind · arXiv · Dec 2, 2026",
+    summary: "DeepMind demonstrates a video world model trained in 50 GPU hours on a single A100 node — previously a multi-week compute task. The model generalizes to novel physics scenarios and supports embodied agent planning. Opens simulation-based RL to research groups without hyperscaler access.",
+  },
+  {
+    title: "Waiting for Gödel: Recursive Self-Improvement",
+    source: "arXiv · Dec 1, 2026",
+    summary: "Formal analysis of recursive self-improvement upper bounds. Argues that any AI system capable of fully verifying its own improvements faces Gödelian incompleteness limits — suggesting hard ceilings on autonomous capability gain. Cited by both OpenAI and Anthropic pacing proposals as a theoretical foundation for safety thresholds.",
+  },
+];
+
+const INDEX_FINDINGS = [
+  {
+    metric: "POST-QUANTUM URGENCY",
+    body: "AI-discovered cryptographic gaps moved post-quantum migration from a 2030 roadmap item to active remediation this week. NSA emergency guidance and a Big Tech pledge create a March 2027 P-256 deprecation cliff. Organizations without a migration inventory started are behind — begin with TLS certificates and SSH key infrastructure.",
+  },
+  {
+    metric: "CODING AGENT INFLECTION",
+    body: "Cognition's $78B valuation on $1.4B ARR, FrontierCS 2's first rigorous multi-agent benchmark, and Copilot Fusion GA signal that coding agents have crossed from experiment to enterprise procurement category. The window for a pilot-before-budget is Q1 2027.",
+  },
+  {
+    metric: "PACING DIVERGENCE",
+    body: "OpenAI and Anthropic published distinct AI pacing frameworks in the same week — voluntary capability caps vs. proposed legislative mandates. Both are early positioning ahead of 2027 AI governance legislation. Boards and legal teams should track both; regulators will choose between them.",
+  },
+  {
+    metric: "OPEN-WEIGHT ECONOMICS",
+    body: "Qwen4-35B-A3B at $0.55/task is the strongest cost argument yet for open-weight models in enterprise workflows. At 15× cost savings vs. Claude Fable 5.2 on the same tasks, the burden of proof for closed-model procurement shifts — teams need a capability justification, not just convenience.",
+  },
+  {
+    metric: "INFRA INVESTMENT PEAK",
+    body: "Baseten $3B at $30B and Discovery Loop $1.2B seed in one week confirm inference infrastructure as the AI investment priority. The capital is chasing serving efficiency — not training. Enterprises procuring AI infrastructure in 2027 should demand benchmark comparisons before long-term contracts.",
+  },
+];
+
+const FUNDING_HERO = [
+  { v: "$3B",   l: "Cognition Series D+",    n: "Devin agent; $78B valuation"      },
+  { v: "$3B",   l: "Baseten Series D+",       n: "AI inference; Sands Capital"      },
+  { v: "$1.2B", l: "Discovery Loop Seed",     n: "Jeff Dean advisor; AI infra"      },
+  { v: "$5B",   l: "TeraWulf Bond",           n: "AI data center power; nuclear"    },
+];
+
+const MEGA_ROUNDS = [
+  { co: "Cognition",         round: "Series D+",    amount: "$3B+",    lead: "Undisclosed",    val: "$78B",         note: "Devin coding agent; $1.4B ARR; 3× valuation since September; fastest-growing coding agent by ARR." },
+  { co: "Baseten",           round: "Series D+",    amount: "$3B",     lead: "Sands Capital",  val: "$30B",         note: "AI inference infrastructure; Nvidia as strategic investor; targets hyperscaler-grade serving at startup cost." },
+  { co: "Discovery Loop",    round: "Seed",         amount: "$1.2B",   lead: "Various",        val: "—",            note: "AI inference startup; Jeff Dean (Google) as founding advisor; largest AI seed round on record." },
+  { co: "Aikido Security",   round: "Series C",     amount: "$370M",   lead: "Insight Partners", val: "$4B",        note: "AI-native application security for coding agents; growth driven by enterprise agent deployments." },
+  { co: "TeraWulf",          round: "Bond",         amount: "$5B",     lead: "Debt markets",   val: "Public (WULF)", note: "AI data center power; $5B bond to build nuclear-adjacent computing capacity; first AI-dedicated nuclear deal." },
+  { co: "Nuvacore",          round: "Series B",     amount: "$200M+",  lead: "Undisclosed",    val: "$2.2B",        note: "AI-accelerated drug discovery; small-molecule generation; deals with 3 top-10 pharma firms." },
+  { co: "F5 → Zenity",       round: "Acquisition",  amount: "~$700M",  lead: "F5 Networks",    val: "—",            note: "F5 acquires Zenity to add AI agent governance layer to its application delivery network; closes Q1 2027." },
+];
+
+const ENTERPRISE_MOVES = [
+  { co: "OpenAI",      move: "Published voluntary superintelligence caps co-signed by Altman and Brockman; co-disclosed RSA/EC cryptographic gaps with Anthropic and NSA; launched OpenAI Dots in ChatGPT; surpassed 100M paid subscribers." },
+  { co: "Anthropic",   move: "Delayed next frontier model pre-training 6 weeks to January 2027; published five proposed legislative AI speed-limit principles; released Claude Science beta plugin December 3; Nasdaq-100 inclusion effective December 21." },
+  { co: "Nvidia",      move: "Vera Rubin third-party benchmarks published at 4.8× H100 on SWE-2; participated as strategic investor in Baseten $3B round; released NVAIE 6.0 with post-quantum TLS; Blackwell GB300 shipments ahead of schedule." },
+  { co: "Cognition",   move: "Closed $3B+ Series D+ at $78B valuation — 3× September price — on $1.4B Devin ARR; Devin now ranked second in FrontierCS 2 coding benchmark; enterprise seat expansion announced for Q1 2027." },
+  { co: "GitHub/MSFT", move: "Copilot Fusion reached GA December 2 with turn-by-turn model routing; ranked #1 among 17 agents on FrontierCS 2; enterprise audit logs and SSO available from launch; Fusion replaces Copilot Pro for new subscribers." },
+  { co: "Alibaba",     move: "Released Qwen4-35B-A3B open multimodal model December 2; rated #1 open model under 150B by Artificial Analysis; $0.55/task cost point challenges closed model economics; Qwen5 roadmapped H1 2027." },
+];
+
+const ROBOTICS_SCIENCE = [
+  { title: "AI Cryptography Gaps Confirmed",    note: "OpenAI and Anthropic models found structural weaknesses in RSA and elliptic curve math. NSA issued emergency guidance December 3. P-256 dropping from Chrome/Edge March 2027. ML-KEM and ML-DSA are the mandated NIST replacements." },
+  { title: "FrontierCS 2: Agents vs. Research", note: "UC Berkeley BAIR benchmark of 17 coding agents on 200 real CS research tasks. Claude Opus 5.5 leads at 58% solve rate. Human expert baseline: 71%. All agents fail at novel cross-domain insight tasks." },
+  { title: "Video World Models in 50 GPU Hours", note: "Google DeepMind demonstrated a video world model trained in 50 GPU hours on a single A100 — previously a multi-week task. Generalizes to novel physics; enables simulation-based RL for research groups without hyperscaler access." },
+  { title: "NIST Post-Quantum Standards Active",  note: "NIST ML-KEM (Kyber) and ML-DSA (Dilithium), finalized August 2024, are the mandated post-quantum targets. NSA emergency guidance this week makes migration from planning to execution. Bitcoin fell to a 2-year low on cryptographic uncertainty before recovering." },
+];
+
+const REGULATORY = [
+  { region: "US Federal",         item: "NSA post-quantum emergency guidance issued",         summary: "NSA directed national security systems to begin post-quantum migration immediately following AI-discovered RSA/EC cryptographic gaps. ML-KEM and ML-DSA are the mandated targets; P-256 operational posture elevated to elevated risk.", impact: "High" },
+  { region: "US Senate",          item: "Slotkin AI pause proposal introduced",               summary: "Sen. Elissa Slotkin introduced a bill proposing a 90-day pause on frontier AI training above a compute threshold, pending mandatory safety audits. Distinct from and more prescriptive than the OpenAI/Anthropic voluntary frameworks.", impact: "Medium-High" },
+  { region: "EU — AI Act",        item: "General-purpose AI transparency deadline",           summary: "EU AI Act general-purpose AI transparency marking deadline passed December 1. Providers must label AI-generated content; first enforcement actions expected Q1 2027. High-risk AI compliance deadline remains December 2027.", impact: "Medium" },
+  { region: "California",         item: "AB 1609 AI safety audit rules finalized",            summary: "California's AB 1609 final rules published December 4: mandatory third-party safety audits for AI systems above a capability threshold deployed in California from July 2027. Affects all frontier labs with CA operations.", impact: "Medium-High" },
+  { region: "Global",             item: "Big Tech post-quantum pledge signed",                summary: "Seven major tech firms pledged to complete post-quantum migration of public-facing infrastructure by Q1 2027. Chrome and Edge dropping P-256 as default from March 2027. NIST ML-KEM and ML-DSA are the stated migration targets.", impact: "High" },
+];
+
+const THOUGHT_LEADERS = [
+  {
+    name: "Dario Amodei",
+    affiliation: "Anthropic · CEO",
+    quote: "The delay is not a setback. It is what responsible frontier development looks like. Six weeks of weight security hardening today is worth years of trust later.",
+    context: "Anthropic blog post on next model delay, December 3, 2026.",
+  },
+  {
+    name: "Sam Altman",
+    affiliation: "OpenAI · CEO",
+    quote: "We believe the path to superintelligence should be gated by what we can prove is safe, not by what we can build. Voluntary limits are the first step toward the right legal framework.",
+    context: "OpenAI voluntary superintelligence caps announcement, December 3, 2026.",
+  },
+  {
+    name: "Silas Alberti",
+    affiliation: "Cognition · CEO",
+    quote: "Devin crossed $1.4B ARR because enterprises stopped asking whether AI agents can code and started asking how many they should hire. We are in the deployment decade.",
+    context: "Cognition Series D+ announcement, December 2026.",
+  },
+  {
+    name: "Matthew Prince",
+    affiliation: "Cloudflare · CEO",
+    quote: "P-256 was always a stopgap. The question was when, not if. The AI findings moved the when from 2030 to this quarter. We were ready. Most enterprises are not.",
+    context: "Big Tech post-quantum pledge announcement, December 5, 2026.",
+  },
+];
+
+const COMMUNITY_PULSE = [
+  { source: "HackerNews · developers",        theme: "Post-quantum migration and the P-256 deprecation deadline dominated developer discussion — a split between those with migration plans already in motion and those scrambling to understand what 'NSA emergency guidance' means for their TLS stack." },
+  { source: "r/MachineLearning",              theme: "FrontierCS 2's methodology generated intense debate: researchers questioned whether solving published CS problems tests intelligence or memorization, while practitioners argued the 58% / 71% human gap is the most honest capability number yet published." },
+  { source: "LinkedIn · enterprise AI",       theme: "Cognition's $78B valuation divided enterprise AI practitioners — half citing the $1.4B ARR as deserving, the other half concerned that a 3× step in three months on a single-product company mirrors 2021 SaaS overvaluation patterns." },
+  { source: "r/singularity · crypto",         theme: "Bitcoin fell to a 2-year low on cryptographic uncertainty before recovering as analysts confirmed current quantum computers cannot execute the attack. Discussion moved from panic to education on the difference between cryptographic risk and near-term exploitability." },
+];
+
+const WHAT_TO_WATCH = [
+  { when: "Mar 2027",      title: "Chrome/Edge drop P-256",          body: "Google Chrome and Microsoft Edge drop P-256 as a default cipher from March 2027. Any internal tooling, partner integrations, or public services relying on P-256 handshakes need a migration path before that date." },
+  { when: "Dec 21, 2026",  title: "Anthropic Nasdaq-100 Inclusion",  body: "ANT enters the Nasdaq-100 on December 21; institutional index funds begin rebalancing. Expect elevated volatility in ANT and correlated AI stocks in the week before and after inclusion." },
+  { when: "Jan 2027",      title: "Anthropic Next Model Launch",      body: "Anthropic's delayed next frontier model is now targeting January 2027. It will be the first model released under the new weight security and alignment verification gates — watch the safety card for new precedents." },
+  { when: "Q1 2027",       title: "Vera Rubin Enterprise Benchmarks", body: "Nvidia Vera Rubin third-party benchmarks (4.8× H100 on SWE-2) are early data. Full enterprise benchmark data — including cost/token and latency at scale — expected Q1 2027 from hyperscaler partners." },
+  { when: "Dec 31, 2026",  title: "AI Safety Audit Deadline",         body: "Several enterprise AI safety audit commitments, including those under voluntary frameworks and early EU AI Act interpretations, have December 31 as a soft close. Teams without assessments underway should escalate before year-end." },
+];
+
+const SOURCES = [
+  "OpenAI & Anthropic / NSA. AI-discovered cryptographic gaps in RSA and elliptic curve implementations; NSA emergency guidance issued December 3, 2026.",
+  "Big Tech joint statement. Post-quantum migration pledge; Chrome and Edge dropping P-256 defaults March 2027; NIST ML-KEM and ML-DSA migration targets. December 5, 2026.",
+  "Cognition. Series D+ announcement: $3B+ at $78B valuation; Devin ARR at $1.4B. December 2026.",
+  "Baseten. Series D+ announcement: $3B at $30B valuation; Sands Capital lead; Nvidia as strategic investor. December 2026.",
+  "UC Berkeley BAIR. FrontierCS 2 benchmark: 17 coding agents on 200 CS research tasks; Claude Opus 5.5 leads at 58%; GitHub Copilot Fusion ranks first among agentic tools. December 5, 2026.",
+  "Alibaba. Qwen4-35B-A3B release: open multimodal model, #1 under 150B on Artificial Analysis composite index at $0.55/task. December 2, 2026.",
+  "Google DeepMind. Training Video World Models in 50 GPU Hours. arXiv December 2, 2026.",
+  "Dario Amodei / Anthropic. We Must Pace the Frontier Part 2: five proposed legislative principles for AI speed limits. December 4, 2026.",
+  "OpenAI. People Must Remain in Control of the Future: voluntary superintelligence capability limits. December 3, 2026.",
+];
+
+const GLOSSARY = [
+  { term: "ML-KEM (Kyber)",      def: "NIST-standardized post-quantum key encapsulation mechanism (Aug 2024). Mandated by NSA as the primary replacement for RSA and elliptic curve key exchange. Chrome and Edge migrate to ML-KEM by default March 2027." },
+  { term: "ML-DSA (Dilithium)",  def: "NIST-standardized post-quantum digital signature algorithm (Aug 2024). Mandated replacement for ECDSA and RSA signatures. Required in all new US national security system cryptographic deployments from December 2026." },
+  { term: "FrontierCS 2",        def: "UC Berkeley BAIR benchmark of 17 AI coding agents on 200 real computer science research tasks. Human expert baseline: 71%. Claude Opus 5.5 leads at 58%; published December 5, 2026." },
+  { term: "Copilot Fusion",      def: "GitHub's generally available coding agent (Dec 2, 2026) with turn-by-turn model routing. Selects Claude, GPT-6, or Gemini per code context. Ranked #1 among 17 agents on FrontierCS 2. Enterprise SSO and audit logs included." },
+  { term: "Devin (Cognition)",   def: "Cognition's autonomous software engineering agent. $1.4B ARR as of December 2026; $78B valuation after $3B+ Series D+. Ranked 2nd among agentic tools on FrontierCS 2." },
+  { term: "Vera Rubin (Nvidia)", def: "Nvidia's next-generation GPU architecture. First third-party benchmarks (Dec 6, 2026): 4.8× H100 on SWE-2 coding tasks, 3.1× on standard LLM inference. Nvidia is a strategic investor in Baseten's $3B round." },
+  { term: "Qwen4-35B-A3B",       def: "Alibaba's open multimodal model: 35B total / 3B active MoE parameters. #1 open model under 150B on Artificial Analysis composite index; ~$0.55/task cost point. Released December 2, 2026 under Qwen community license." },
+];
+// ─── DESIGN TOKENS ──────────────────────────────────────────────
+const T = {
+  bg:      "#FAFAF7",
+  ink:     "#1A1A1A",
+  mid:     "#5A5A55",
+  faint:   "#8A8678",
+  rule:    "#D8D4C7",
+  accent:  "#C9C4B8",
+  paper:   "#F2EEE3",
+  inkPanel:"#1A1A1A",
+  serif:   "'Source Serif 4', 'Source Serif Pro', Georgia, serif",
+  sans:    "'IBM Plex Sans', system-ui, sans-serif",
+  mono:    "'IBM Plex Mono', ui-monospace, monospace",
+};
+
+// ─── SHARED COMPONENTS ──────────────────────────────────────────
+const Page = ({ children, style }) => (
+  <section className="report-page" style={{
+    width: 794, height: 1123, background: T.bg, color: T.ink,
+    fontFamily: T.sans, fontSize: 11, lineHeight: 1.5,
+    position: "relative", overflow: "hidden", ...style,
+  }}>{children}</section>
+);
+
+const RunningHeader = ({ page }) => (
+  <div style={{
+    position: "absolute", top: 44, left: 56, right: 56,
+    display: "flex", justifyContent: "space-between", alignItems: "baseline",
+    fontFamily: T.sans, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase",
+    color: T.mid, paddingBottom: 12, borderBottom: "1px solid " + T.rule,
+  }}>
+    <span>The AI Brief · {REPORT_META.issue}</span>
+    <span>{REPORT_META.date}</span>
+    <span>{page}</span>
+  </div>
+);
+
+const Footer = ({ page }) => (
+  <div style={{
+    position: "absolute", bottom: 44, left: 56, right: 56,
+    display: "flex", justifyContent: "space-between", alignItems: "baseline",
+    fontFamily: T.sans, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase",
+    color: T.mid, paddingTop: 12, borderTop: "1px solid " + T.rule,
+  }}>
+    <span>The AI Brief</span>
+    <span style={{ fontFamily: T.serif, fontStyle: "italic", letterSpacing: 0, textTransform: "none", fontSize: 10 }}>
+      AI generated by Mukul Dewangan
+    </span>
+    <span>{page}</span>
+  </div>
+);
+
+const PageTitle = ({ eyebrow, title, intro, size = "lg" }) => {
+  const sizes = { lg: { fontSize: 56, lineHeight: 1.0 }, md: { fontSize: 44, lineHeight: 1.02 }, sm: { fontSize: 36, lineHeight: 1.05 } };
+  return (
+    <div style={{ position: "absolute", top: 110, left: 56, right: 56 }}>
+      <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", color: T.mid, textTransform: "uppercase" }}>{eyebrow}</div>
+      <h1 style={{ fontFamily: T.serif, fontWeight: 400, ...sizes[size], letterSpacing: "-0.02em", margin: "10px 0 0", color: T.ink }}>{title}</h1>
+      {intro && <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 16, color: T.mid, marginTop: 16, maxWidth: 560, lineHeight: 1.4 }}>{intro}</div>}
+    </div>
+  );
+};
+
+const SectionHead = ({ children, style }) => (
+  <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 20, color: T.ink, marginBottom: 12, ...style }}>{children}</div>
+);
+
+const WhyItMatters = ({ text, variant = "cream" }) => {
+  if (variant === "cream") return (
+    <div style={{ background: T.paper, padding: "22px 26px" }}>
+      <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.ink }}>Why it matters</div>
+      <div style={{ fontFamily: T.serif, fontSize: 16, lineHeight: 1.45, color: T.ink, marginTop: 10, maxWidth: 580 }}>{text}</div>
+    </div>
+  );
+  return (
+    <div style={{ marginTop: 10, borderLeft: "2px solid " + T.ink, paddingLeft: 12 }}>
+      <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>Why it matters</div>
+      <div style={{ fontFamily: T.serif, fontSize: 12, lineHeight: 1.5, color: T.ink, marginTop: 4 }}>{text}</div>
+    </div>
+  );
+};
+
+// ─── PAGE 01 — COVER ────────────────────────────────────────────
+const CoverViz = () => {
+  const dots = [];
+  let s = 50;
+  const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+  for (let i = 0; i < 28; i++) {
+    const a = rnd() * Math.PI * 2;
+    const r = 50 + rnd() * 170;
+    dots.push(<circle key={i} cx={200 + Math.cos(a)*r} cy={200 + Math.sin(a)*r} r={1.3 + rnd()*2.6}
+      fill={i%5===0 ? T.ink : T.mid} opacity={i%5===0 ? 1 : 0.45} />);
+  }
+  return (
+    <svg viewBox="0 0 400 400" style={{ width: "100%", height: "100%" }}>
+      {[70, 115, 160, 200].map(r => <circle key={r} cx={200} cy={200} r={r} fill="none" stroke={T.rule} strokeWidth="0.6" />)}
+      <circle cx={200} cy={200} r={3} fill={T.ink} />
+      {dots}
+    </svg>
+  );
+};
+
+const CoverPage = () => (
+  <Page>
+    <div style={{ position: "absolute", top: 56, left: 56, right: 56, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontFamily: T.sans, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>
+      <span>The AI Brief</span><span>{REPORT_META.issue}</span>
+    </div>
+    <div style={{ position: "absolute", top: 110, left: 56, right: 56 }}>
+      <div style={{ fontFamily: T.serif, fontSize: 80, lineHeight: 0.95, letterSpacing: "-0.02em", fontWeight: 400, color: T.ink }}>The AI<br />Brief.</div>
+      <div style={{ marginTop: 18, fontFamily: T.serif, fontStyle: "italic", fontSize: 18, color: T.mid, maxWidth: 420, lineHeight: 1.35 }}>{REPORT_META.tagline}.</div>
+    </div>
+    <div style={{ position: "absolute", top: 100, right: 56, width: 250, height: 250 }}><CoverViz /></div>
+    <div style={{ position: "absolute", top: 400, left: 56, right: 56, paddingTop: 16, paddingBottom: 16, borderTop: "1px solid " + T.ink, borderBottom: "1px solid " + T.ink, display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14 }}>
+      {HERO_STATS.map((s, i) => (
+        <div key={i} style={{ borderLeft: i===0 ? "none" : "1px solid "+T.rule, paddingLeft: i===0 ? 0 : 14 }}>
+          <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.14em", textTransform: "uppercase", color: T.mid }}>{s.label}</div>
+          <div style={{ fontFamily: T.serif, fontSize: 32, color: T.ink, lineHeight: 1, marginTop: 6 }}>{s.value}</div>
+          <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 6, lineHeight: 1.3 }}>{s.sub}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", top: 560, left: 56, right: 56 }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12 }}>
+        <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.ink }}>Today's headlines</div>
+        <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>{TODAY_HEADLINES.length} signals</div>
+      </div>
+      <div style={{ borderTop: "1.5px solid " + T.ink }}>
+        {TODAY_HEADLINES.map((h, i) => (
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "32px 1fr", gap: 14, padding: "13px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+            <span style={{ fontFamily: T.mono, fontSize: 11, color: T.ink, letterSpacing: "0.06em" }}>{String(i+1).padStart(2,"0")}</span>
+            <span style={{ fontFamily: T.serif, fontSize: 14.5, color: T.ink, lineHeight: 1.4 }}>{h}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div style={{ position: "absolute", bottom: 56, left: 56, right: 56, display: "flex", justifyContent: "space-between", alignItems: "baseline", fontFamily: T.sans, fontSize: 10, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>
+      <span>{REPORT_META.date}</span><span>{REPORT_META.edition}</span>
+    </div>
+  </Page>
+);
+
+// ─── PAGE 02 — EXECUTIVE SUMMARY ────────────────────────────────
+const ExecSummaryPage = () => (
+  <Page>
+    <RunningHeader page="Page 02" />
+    <PageTitle eyebrow="Section One" title={<>Executive<br />summary.</>} intro="The three themes that frame this week's signals — and the reasoning behind why each belongs on a leadership agenda." />
+    <div style={{ position: "absolute", top: 320, left: 56, display: "flex", gap: 18, fontFamily: T.sans, fontSize: 9.5, color: T.mid, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+      <span>{REPORT_META.audience}</span><span>·</span><span>8 min read</span><span>·</span><span>Curated by the Brief desk</span>
+    </div>
+    <div style={{ position: "absolute", top: 370, left: 56, right: 56, bottom: 100 }}>
+      {EXECUTIVE_THEMES.map((t, i) => (
+        <div key={i} style={{ display: "grid", gridTemplateColumns: "56px 1fr 170px", gap: 24, alignItems: "start", padding: "18px 0", borderTop: "1px solid " + T.rule, borderBottom: i===EXECUTIVE_THEMES.length-1 ? "1px solid "+T.rule : "none" }}>
+          <div style={{ fontFamily: T.serif, fontSize: 34, lineHeight: 1, color: T.ink, fontWeight: 400 }}>{String(i+1).padStart(2,"0")}</div>
+          <div>
+            <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: T.ink, marginBottom: 6 }}>{t.tag}</div>
+            <div style={{ fontFamily: T.serif, fontSize: 14.5, lineHeight: 1.45, color: T.ink, maxWidth: 470 }}>{t.body}</div>
+          </div>
+          {t.stat && (
+            <div style={{ textAlign: "right", borderLeft: "1px solid " + T.rule, paddingLeft: 18 }}>
+              <div style={{ fontFamily: T.serif, fontSize: 28, color: T.ink, lineHeight: 1 }}>{t.stat.v}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 6, lineHeight: 1.4 }}>{t.stat.l}</div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+    <Footer page="02" />
+  </Page>
+);
+
+// ─── PAGE 03 — LEAD STORY ────────────────────────────────────────
+const LeadStoryPage = () => {
+  const s = TOP_STORIES[0];
+  return (
+    <Page>
+      <RunningHeader page="Page 03" />
+      <div style={{ position: "absolute", top: 110, left: 80, right: 80 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontFamily: T.mono, fontSize: 9, letterSpacing: "0.18em", textTransform: "uppercase", color: T.mid }}>
+          <span>Lead — {s.category}</span><span>{s.read}</span>
+        </div>
+        <h1 style={{ fontFamily: T.serif, fontWeight: 400, fontSize: 44, lineHeight: 1.04, letterSpacing: "-0.02em", margin: "20px 0 0", color: T.ink, maxWidth: 600 }}>{s.headline}.</h1>
+        <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 17, lineHeight: 1.4, color: T.mid, marginTop: 20, maxWidth: 580 }}>{s.deck}</div>
+      </div>
+      <div style={{ position: "absolute", top: 460, left: 80, right: 80 }}><WhyItMatters text={s.matters} /></div>
+      <div style={{ position: "absolute", top: 640, left: 80, right: 80, bottom: 110, fontFamily: T.sans, fontSize: 11.5, lineHeight: 1.65, color: T.ink, maxWidth: 600 }}>
+        {s.body.map((p, i) => <p key={i} style={{ margin: "0 0 14px" }}>{p}</p>)}
+      </div>
+      <Footer page="03" />
+    </Page>
+  );
+};
+
+// ─── PAGE 04 — TOP STORIES ───────────────────────────────────────
+const TopStoriesPage = () => {
+  const more = TOP_STORIES.slice(1);
+  return (
+    <Page>
+      <RunningHeader page="Page 04" />
+      <PageTitle eyebrow="Section Two · More signals" title="Stories of the week." intro="Four more developments that warrant leadership attention this week." size="sm" />
+      <div style={{ position: "absolute", top: 300, left: 56, right: 56, bottom: 96, display: "flex", flexDirection: "column", borderTop: "1.5px solid " + T.ink, overflow: "hidden" }}>
+        {more.map((s, i) => (
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "40px 1fr 250px", gap: 24, alignItems: "start", padding: "20px 0", borderBottom: "1px solid " + T.rule }}>
+            <div style={{ fontFamily: T.serif, fontSize: 26, lineHeight: 1, color: T.ink }}>{s.rank}</div>
+            <div>
+              <div style={{ display: "flex", justifyContent: "space-between", fontFamily: T.mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: T.mid, marginBottom: 8 }}>
+                <span>{s.category}</span><span>{s.read}</span>
+              </div>
+              <div style={{ fontFamily: T.serif, fontSize: 16, lineHeight: 1.3, color: T.ink }}>{s.headline}.</div>
+              <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 12.5, color: T.mid, marginTop: 8, lineHeight: 1.5, maxWidth: 430 }}>{s.deck}</div>
+            </div>
+            <div><WhyItMatters text={s.matters} variant="inline" /></div>
+          </div>
+        ))}
+      </div>
+      <Footer page="04" />
+    </Page>
+  );
+};
+
+// ─── PAGE 05 — FRONTIER MODELS ───────────────────────────────────
+const FrontierModelsPage = () => (
+  <Page>
+    <RunningHeader page="Page 05" />
+    <PageTitle eyebrow="Section Three · Frontier models" title="Labs, in their own words." intro="Per-lab summary of the week's model and capability developments — the commercial map of the frontier." size="sm" />
+    <div style={{ position: "absolute", top: 268, left: 56, right: 56, bottom: 88, display: "flex", flexDirection: "column", borderTop: "1.5px solid " + T.ink, overflow: "hidden" }}>
+      {FRONTIER_LABS.map((l, i) => (
+        <div key={i} style={{ display: "grid", gridTemplateColumns: "190px 1fr", gap: 28, alignItems: "start", padding: "20px 0", borderBottom: "1px solid " + T.rule }}>
+          <div style={{ overflow: "hidden" }}>
+            <div style={{ fontFamily: T.serif, fontSize: 18, color: T.ink, lineHeight: 1.1, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{l.lab}</div>
+            <div style={{ fontFamily: T.mono, fontSize: 9, color: T.mid, letterSpacing: "0.1em", textTransform: "uppercase", marginTop: 5, lineHeight: 1.35 }}>{l.tag}</div>
+          </div>
+          <ul style={{ margin: 0, paddingLeft: 0, listStyle: "none", overflow: "hidden" }}>
+            {l.items.map((it, j) => (
+              <li key={j} style={{ display: "grid", gridTemplateColumns: "10px 1fr", gap: 10, padding: "3px 0", fontFamily: T.sans, fontSize: 10.5, color: T.ink, lineHeight: 1.5 }}>
+                <span style={{ color: T.mid, fontFamily: T.mono, fontSize: 9, paddingTop: 2 }}>·</span>
+                <span>{it}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <Footer page="05" />
+  </Page>
+);
+
+// ─── PAGE 06 — BENCHMARKS + DEV TOOLS ───────────────────────────
+const BenchmarksDevToolsPage = () => (
+  <Page>
+    <RunningHeader page="Page 06" />
+    <PageTitle eyebrow="Section Four · Benchmarks & developer tools" title="The frontier, head-to-head." size="sm" />
+    <div style={{ position: "absolute", top: 250, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 18 }}>
+      <section style={{ flex: "5 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 8 }}>{BENCHMARK_TABLE.caption}</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", padding: "8px 0", borderBottom: "1px solid " + T.rule, fontFamily: T.mono, fontSize: 9, letterSpacing: "0.12em", textTransform: "uppercase", color: T.mid }}>
+            {BENCHMARK_TABLE.models.map((m, i) => <span key={i} style={{ textAlign: i===0 ? "left" : "right" }}>{m}</span>)}
+          </div>
+          {BENCHMARK_TABLE.rows.map((row, i) => {
+            const [name, a, b] = row;
+            const numA = parseFloat(a), numB = parseFloat(b);
+            const aBold = !isNaN(numA) && !isNaN(numB) && numA < numB;
+            const bBold = !isNaN(numA) && !isNaN(numB) && numB < numA;
+            return (
+              <div key={i} style={{ display: "grid", gridTemplateColumns: "2fr 1fr 1fr", padding: "8px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+                <span style={{ fontFamily: T.serif, fontSize: 12.5, color: T.ink }}>{name}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 12.5, textAlign: "right", color: aBold ? T.ink : T.mid, fontWeight: aBold ? 500 : 400 }}>{a}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 12.5, textAlign: "right", color: bBold ? T.ink : T.mid, fontWeight: bBold ? 500 : 400 }}>{b}</span>
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ marginTop: 8, fontFamily: T.serif, fontStyle: "italic", fontSize: 11, color: T.mid, lineHeight: 1.4 }}>{BENCHMARK_TABLE.footnote}</div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Developer tools — week-in-progress</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {DEV_TOOLS.map((tl, i) => (
+            <div key={i} style={{ padding: "10px 0", borderTop: "1px solid " + T.rule, overflow: "hidden" }}>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                <span style={{ fontFamily: T.serif, fontSize: 14.5, color: T.ink }}>{tl.tool}</span>
+                <span style={{ fontFamily: T.mono, fontSize: 8.5, color: T.mid, letterSpacing: "0.1em", textTransform: "uppercase" }}>Upd. {tl.updated}</span>
+              </div>
+              <ul style={{ margin: "5px 0 0", paddingLeft: 0, listStyle: "none" }}>
+                {tl.bullets.map((b, j) => (
+                  <li key={j} style={{ display: "grid", gridTemplateColumns: "10px 1fr", gap: 8, fontSize: 9.5, color: T.ink, lineHeight: 1.45, padding: "2px 0" }}>
+                    <span style={{ color: T.mid, fontFamily: T.mono, paddingTop: 1 }}>·</span>
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="06" />
+  </Page>
+);
+
+// ─── PAGE 07 — RESEARCH ──────────────────────────────────────────
+const ResearchPage = () => (
+  <Page>
+    <RunningHeader page="Page 07" />
+    <PageTitle eyebrow="Section Five · Research" title="Papers and findings." intro="What the academic literature and the major AI indices added this week." size="sm" />
+    <div style={{ position: "absolute", top: 290, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 16 }}>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Notable research</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {RESEARCH.map((r, i) => (
+            <div key={i} style={{ padding: "10px 0", borderBottom: "1px solid " + T.rule, overflow: "hidden" }}>
+              <div style={{ fontFamily: T.serif, fontSize: 14, color: T.ink, lineHeight: 1.3 }}>{r.title}</div>
+              <div style={{ fontFamily: T.mono, fontSize: 8.5, color: T.mid, letterSpacing: "0.08em", textTransform: "uppercase", marginTop: 3 }}>{r.source}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, marginTop: 5, lineHeight: 1.5 }}>{r.summary}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "4 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>AI Index — key findings this week</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {INDEX_FINDINGS.map((f, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "170px 1fr", gap: 20, padding: "8px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+              <div style={{ fontFamily: T.mono, fontSize: 9.5, color: T.ink, letterSpacing: "0.12em", textTransform: "uppercase" }}>{f.metric}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 10, color: T.ink, lineHeight: 1.5 }}>{f.body}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="07" />
+  </Page>
+);
+
+// ─── PAGE 08 — FUNDING ───────────────────────────────────────────
+const FundingPage = () => (
+  <Page>
+    <RunningHeader page="Page 08" />
+    <PageTitle eyebrow="Section Six · Capital" title="The funding landscape." size="sm" />
+    <div style={{ position: "absolute", top: 240, left: 56, right: 56, display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 18, borderTop: "1px solid " + T.ink, borderBottom: "1px solid " + T.ink, padding: "20px 0" }}>
+      {FUNDING_HERO.map((h, i) => (
+        <div key={i} style={{ borderLeft: i===0 ? "none" : "1px solid "+T.rule, paddingLeft: i===0 ? 0 : 18 }}>
+          <div style={{ fontFamily: T.mono, fontSize: 9, letterSpacing: "0.14em", textTransform: "uppercase", color: T.mid }}>{h.l}</div>
+          <div style={{ fontFamily: T.serif, fontSize: 36, color: T.ink, lineHeight: 1, marginTop: 8 }}>{h.v}</div>
+          <div style={{ fontFamily: T.sans, fontSize: 10, color: T.mid, marginTop: 6, lineHeight: 1.3 }}>{h.n}</div>
+        </div>
+      ))}
+    </div>
+    <div style={{ position: "absolute", top: 410, left: 56, right: 56 }}>
+      <SectionHead>Mega rounds &amp; strategic bets</SectionHead>
+      <div style={{ borderTop: "1.5px solid " + T.ink }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 0.7fr 1.2fr 1.4fr 1.7fr", gap: 14, padding: "8px 0", borderBottom: "1px solid " + T.rule, fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.12em", textTransform: "uppercase", color: T.mid }}>
+          <span>Company</span><span>Round</span><span>Amount</span><span>Lead</span><span>Valuation</span><span>Note</span>
+        </div>
+        {MEGA_ROUNDS.map((m, i) => (
+          <div key={i} style={{ display: "grid", gridTemplateColumns: "1.5fr 1fr 0.7fr 1.2fr 1.4fr 1.7fr", gap: 14, padding: "10px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+            <span style={{ fontFamily: T.serif, fontSize: 13, color: T.ink }}>{m.co}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid }}>{m.round}</span>
+            <span style={{ fontFamily: T.mono, fontSize: 11, color: T.ink }}>{m.amount}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, lineHeight: 1.4 }}>{m.lead}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.4 }}>{m.val}</span>
+            <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.4 }}>{m.note}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <Footer page="08" />
+  </Page>
+);
+
+// ─── PAGE 09 — ENTERPRISE · ROBOTICS · POLICY ───────────────────
+const EnterprisePolicyPage = () => (
+  <Page>
+    <RunningHeader page="Page 09" />
+    <PageTitle eyebrow="Section Seven · Industry · Robotics · Policy" title="Where the rules and runways meet." size="sm" />
+    <div style={{ position: "absolute", top: 260, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 14 }}>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Enterprise &amp; industry moves</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {ENTERPRISE_MOVES.map((c, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "170px 1fr", gap: 18, padding: "7px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+              <span style={{ fontFamily: T.serif, fontSize: 12.5, color: T.ink, lineHeight: 1.25 }}>{c.co}</span>
+              <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.45 }}>{c.move}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Robotics &amp; science</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {ROBOTICS_SCIENCE.map((r, i) => (
+            <div key={i} style={{ padding: "8px 0", borderBottom: "1px solid " + T.rule, overflow: "hidden" }}>
+              <div style={{ fontFamily: T.serif, fontSize: 13, color: T.ink, lineHeight: 1.25 }}>{r.title}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 3, lineHeight: 1.45 }}>{r.note}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Regulatory &amp; policy</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {REGULATORY.map((r, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "120px 1fr 100px", gap: 16, padding: "8px 0", borderBottom: "1px solid " + T.rule, alignItems: "start" }}>
+              <div style={{ fontFamily: T.mono, fontSize: 9, color: T.ink, letterSpacing: "0.1em", textTransform: "uppercase" }}>{r.region}</div>
+              <div style={{ overflow: "hidden" }}>
+                <div style={{ fontFamily: T.serif, fontSize: 12.5, color: T.ink, lineHeight: 1.3 }}>{r.item}</div>
+                <div style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, marginTop: 3, lineHeight: 1.4 }}>{r.summary}</div>
+              </div>
+              <div style={{ textAlign: "right" }}>
+                <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.1em", textTransform: "uppercase", color: T.mid }}>Impact</div>
+                <div style={{ fontFamily: T.serif, fontSize: 12, color: T.ink, marginTop: 2 }}>{r.impact}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="09" />
+  </Page>
+);
+
+// ─── PAGE 10 — VOICES · PULSE · WATCH ──────────────────────────
+const VoicesWatchPage = () => (
+  <Page>
+    <RunningHeader page="Page 10" />
+    <PageTitle eyebrow="Section Eight · Voices · Pulse · Watch" title="What the field is saying." size="sm" />
+    <div style={{ position: "absolute", top: 250, left: 56, right: 56, bottom: 90, display: "flex", flexDirection: "column", gap: 16 }}>
+      <section style={{ flex: "6 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 8 }}>Thought leader pulse</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {THOUGHT_LEADERS.map((q, i) => (
+            <div key={i} style={{ border: "1px solid " + T.rule, padding: "12px 14px 14px", background: T.bg, overflow: "hidden" }}>
+              <div style={{ fontFamily: T.serif, fontStyle: "italic", fontSize: 13, lineHeight: 1.4, color: T.ink }}>"{q.quote}"</div>
+              <div style={{ fontFamily: T.mono, fontSize: 8.5, letterSpacing: "0.12em", textTransform: "uppercase", color: T.mid, marginTop: 8 }}>— {q.name} · {q.affiliation}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 9, color: T.mid, marginTop: 3, lineHeight: 1.4 }}>{q.context}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Community pulse</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {COMMUNITY_PULSE.map((p, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "170px 1fr", gap: 18, padding: "6px 0", borderBottom: "1px solid " + T.rule, alignItems: "baseline" }}>
+              <span style={{ fontFamily: T.mono, fontSize: 9, color: T.ink, letterSpacing: "0.08em", textTransform: "uppercase" }}>{p.source}</span>
+              <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.5 }}>{p.theme}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "3 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>What to watch</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 14, borderTop: "1.5px solid " + T.ink, paddingTop: 10, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {WHAT_TO_WATCH.map((w, i) => (
+            <div key={i} style={{ overflow: "hidden" }}>
+              <div style={{ fontFamily: T.mono, fontSize: 8.5, color: T.ink, letterSpacing: "0.1em", textTransform: "uppercase" }}>{w.when}</div>
+              <div style={{ fontFamily: T.serif, fontSize: 12, color: T.ink, lineHeight: 1.25, marginTop: 5 }}>{w.title}</div>
+              <div style={{ fontFamily: T.sans, fontSize: 8.5, color: T.mid, marginTop: 5, lineHeight: 1.45 }}>{w.body}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <Footer page="10" />
+  </Page>
+);
+
+// ─── PAGE 11 — SOURCES + GLOSSARY ───────────────────────────────
+const ClosingPage = () => (
+  <Page>
+    <RunningHeader page="Page 11" />
+    <PageTitle eyebrow="End matter" title={<>Sources &amp;<br />glossary.</>} intro="The reading list, the working vocabulary, and where this issue ends." />
+    <div style={{ position: "absolute", top: 430, left: 56, right: 56, bottom: 130, display: "flex", flexDirection: "column", gap: 18 }}>
+      <section style={{ flex: "5 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Sources</SectionHead>
+        <div style={{ borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {SOURCES.map((s, i) => (
+            <div key={i} style={{ display: "grid", gridTemplateColumns: "30px 1fr", gap: 8, padding: "6px 0", borderBottom: "1px solid " + T.rule, fontFamily: T.sans, fontSize: 9.5, color: T.ink, lineHeight: 1.45 }}>
+              <span style={{ fontFamily: T.mono, color: T.mid }}>{String(i+1).padStart(2,"0")}</span>
+              <span>{s}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+      <section style={{ flex: "4 1 0", minHeight: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
+        <SectionHead style={{ marginBottom: 6 }}>Glossary</SectionHead>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 28px", borderTop: "1.5px solid " + T.ink, overflow: "hidden", flex: "1 1 0", minHeight: 0 }}>
+          {GLOSSARY.map((g, i) => (
+            <div key={i} style={{ padding: "6px 0", borderBottom: "1px solid " + T.rule, overflow: "hidden" }}>
+              <span style={{ fontFamily: T.serif, fontSize: 11.5, color: T.ink }}>{g.term}.{" "}</span>
+              <span style={{ fontFamily: T.sans, fontSize: 9.5, color: T.mid, lineHeight: 1.45 }}>{g.def}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <div style={{ position: "absolute", bottom: 90, left: 56, right: 56, textAlign: "center", fontFamily: T.serif, fontStyle: "italic", fontSize: 13, color: T.mid }}>
+      ✦ End of {REPORT_META.issue} · {REPORT_META.date} ✦
+    </div>
+    <Footer page="11" />
+  </Page>
+);
+
+// ─── PAGE REGISTRY ───────────────────────────────────────────────
+const PAGES = [
+  { key: "cover",           label: "01 · Cover",                          Comp: CoverPage },
+  { key: "exec-summary",    label: "02 · Executive Summary",              Comp: ExecSummaryPage },
+  { key: "lead-story",      label: "03 · Lead Story",                     Comp: LeadStoryPage },
+  { key: "top-stories",     label: "04 · Top Stories",                    Comp: TopStoriesPage },
+  { key: "frontier-models", label: "05 · Frontier Models",                Comp: FrontierModelsPage },
+  { key: "benchmarks",      label: "06 · Benchmarks & Dev Tools",         Comp: BenchmarksDevToolsPage },
+  { key: "research",        label: "07 · Research",                       Comp: ResearchPage },
+  { key: "funding",         label: "08 · Funding",                        Comp: FundingPage },
+  { key: "enterprise",      label: "09 · Enterprise · Robotics · Policy", Comp: EnterprisePolicyPage },
+  { key: "voices",          label: "10 · Voices · Pulse · Watch",         Comp: VoicesWatchPage },
+  { key: "closing",         label: "11 · Sources · Glossary",             Comp: ClosingPage },
+];
+
+// ─── APP ROOT ────────────────────────────────────────────────────
+const { useState, useEffect } = React;
+
+function App() {
+  const [active, setActive] = useState("cover");
+
+  useEffect(() => {
+    const nav = document.getElementById("nav-bar");
+    if (!nav) return;
+    nav.innerHTML = "";
+    PAGES.forEach(p => {
+      const btn = document.createElement("button");
+      btn.className = "nav-btn" + (p.key === active ? " active" : "");
+      btn.textContent = p.label;
+      btn.onclick = () => {
+        setActive(p.key);
+        const el = document.getElementById("page-" + p.key);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      nav.appendChild(btn);
+    });
+  });
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY + 120;
+      let current = PAGES[0].key;
+      PAGES.forEach(p => {
+        const el = document.getElementById("page-" + p.key);
+        if (el && el.offsetTop <= scrollY) current = p.key;
+      });
+      if (current !== active) setActive(current);
+    };
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [active]);
+
+  return (
+    <div id="report-root">
+      {PAGES.map(p => (
+        <div id={"page-" + p.key} key={p.key}>
+          <p.Comp />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+ReactDOM.render(<App />, document.getElementById("report-root"));
+</script>
+</body>
+</html>

@@ -1,5 +1,11 @@
 [
   {
+    "title": "The AI Brief — Vol. 02, Issue 50",
+    "date": "2026-12-07",
+    "summary": "OpenAI and Anthropic models find mathematical weaknesses in RSA and elliptic curve cryptography, prompting NSA emergency guidance and a seven-company post-quantum migration pledge; Cognition raises $3B at a $78B valuation as Devin passes $1.4B ARR, and Anthropic delays pre-training its next frontier model six weeks to January 2027 while OpenAI proposes voluntary superintelligence limits. Also: Baseten raises $3B at $30B, GitHub Copilot Fusion reaches GA, Alibaba releases the open Qwen4-35B-A3B (~$0.55/task), and Nvidia's Vera Rubin posts 4.8× H100 throughput on SWE-2.",
+    "filename": "AI-Report-2026-12-07.html"
+  },
+  {
     "title": "The AI Brief — Vol. 02, Issue 49",
     "date": "2026-11-30",
     "summary": "Amazon acquires Decart AI's chip optimization stack for a reported $7.5B to make Trainium 2 competitive with Nvidia on inference, NVIDIA's board reverses itself and reinstates Jensen Huang as CEO, and CrowdStrike agrees to buy Zscaler for $43.9B to secure AI agents. Also: Character.AI heads to a December 1 bankruptcy auction with a $20M Disney stalking-horse bid, NVIDIA publishes the open-weight Nemotron-Labs-Image-30B (92.86 GenEval), Claude Sonnet 4.5 and OpenAI Agent Builder retire November 30, and Gemini 4 Carbon pricing doubles December 1.",
