@@ -1,5 +1,11 @@
 [
   {
+    "title": "The AI Brief — Vol. 02, Issue 51",
+    "date": "2026-12-14",
+    "summary": "The AI buildout faces its first funding test: Nvidia falls 5.5% after a filing flags financing delays at cloud partners, Nscale pauses the $45B Anthropic-linked Monarch campus, and the WSJ reports OpenAI trails its Q4 business revenue goal by 42%. OpenAI ships GPT-6.3 Astra (67.3% Terminal-Bench at $4.40/task, unchanged $8/$40 API pricing) and posts unreviewed claimed proofs of the abc and extended Riemann conjectures; Microsoft, California and a House TRACE Act push AI safety toward law. Also: Google's Gemini Agent and Anthropic's Claude Duet reach general release, Oracle reports $638B in backlog, and DeepSeek weighs a ~$250B Shanghai IPO.",
+    "filename": "AI-Report-2026-12-14.html"
+  },
+  {
     "title": "The AI Brief — Vol. 02, Issue 50",
     "date": "2026-12-07",
     "summary": "OpenAI and Anthropic models find mathematical weaknesses in RSA and elliptic curve cryptography, prompting NSA emergency guidance and a seven-company post-quantum migration pledge; Cognition raises $3B at a $78B valuation as Devin passes $1.4B ARR, and Anthropic delays pre-training its next frontier model six weeks to January 2027 while OpenAI proposes voluntary superintelligence limits. Also: Baseten raises $3B at $30B, GitHub Copilot Fusion reaches GA, Alibaba releases the open Qwen4-35B-A3B (~$0.55/task), and Nvidia's Vera Rubin posts 4.8× H100 throughput on SWE-2.",
