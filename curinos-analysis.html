@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Curinos competitive intelligence — market analysis, product and technology audit, AI readiness, PM critique, and mock product strategy by Mukul Dewangan.">
+<title>Curinos: The Decision Layer Bet — Competitive Intelligence · Mukul Dewangan</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#0F0F0D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* Page-specific styles — base tokens, reset, nav, grain from shared.css */
+:root { --gold: #c9962e; }
+
+body { background: var(--bg); color: var(--text); line-height: 1.7; font-size: 15px; }
+
+/* Override shared .section-label for §-style document markers */
+.section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 400;
+}
+
+/* COVER */
+.cover {
+    background: var(--bg-dark);
+    color: #F3EDE2;
+    padding: 80px 60px 60px;
+    padding-top: calc(80px + 4.5rem);
+    position: relative;
+    overflow: hidden;
+}
+.cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(192,90,26,0.13) 0%, transparent 70%);
+}
+.cover-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+}
+.cover h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 6vw, 64px);
+    font-weight: 400;
+    line-height: 1.05;
+    margin-bottom: 20px;
+    max-width: 720px;
+}
+.cover h1 em { color: var(--accent); font-style: italic; }
+.cover-sub {
+    font-size: 17px;
+    color: rgba(243,237,226,0.62);
+    max-width: 580px;
+    margin-bottom: 44px;
+    font-weight: 300;
+}
+.cover-meta {
+    display: flex; gap: 36px; flex-wrap: wrap;
+    border-top: 1px solid rgba(243,237,226,0.10);
+    padding-top: 28px;
+}
+.cover-meta div { font-size: 12px; color: rgba(243,237,226,0.45); font-family: 'DM Mono', monospace; }
+.cover-meta div span { display: block; color: #F3EDE2; font-size: 14px; margin-top: 3px; }
+
+/* STATS ROW */
+.stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0;
+    border-bottom: 1px solid var(--border);
+}
+.stat-box {
+    padding: 28px 24px;
+    border-right: 1px solid var(--border);
+    text-align: center;
+}
+.stat-box:last-child { border-right: none; }
+.stat-num {
+    font-family: var(--font-display);
+    font-size: 32px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1;
+}
+.stat-num.accent { color: var(--accent); }
+.stat-num.blue { color: var(--teal); }
+.stat-label { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; font-family: 'DM Mono', monospace; }
+
+/* LAYOUT */
+.container { max-width: 960px; margin: 0 auto; padding: 0 40px; }
+
+/* SECTIONS */
+.section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+.section-num {
+    font-family: var(--font-display);
+    font-size: 11px;
+    color: var(--border);
+    font-weight: 400;
+    float: right;
+    margin-top: 2px;
+}
+
+h2 { font-family: var(--font-display); font-size: 30px; font-weight: 400; margin-bottom: 28px; line-height: 1.2; }
+h3 { font-family: var(--font-display); font-size: 20px; font-weight: 400; margin-bottom: 12px; margin-top: 32px; }
+h4 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px; margin-top: 24px; }
+p { margin-bottom: 14px; color: var(--text); }
+p:last-child { margin-bottom: 0; }
+
+/* CALLOUT BOXES */
+.callout {
+    border-left: 3px solid var(--accent);
+    background: var(--surface);
+    padding: 18px 22px;
+    margin: 24px 0;
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+}
+.callout.blue { border-color: var(--teal); }
+.callout.gold { border-color: var(--gold); }
+.callout.green { border-color: var(--teal-light); }
+.callout strong { display: block; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; color: var(--accent); }
+.callout.blue strong { color: var(--teal); }
+.callout.gold strong { color: var(--gold); }
+.callout.green strong { color: var(--teal-light); }
+
+/* CARDS */
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+.card-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+@media (max-width: 640px) { .card-grid, .card-grid.three { grid-template-columns: 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 20px; }
+.card-icon { font-size: 20px; margin-bottom: 10px; }
+.card h4 { margin-top: 0; color: var(--text); }
+.card p { font-size: 13px; color: var(--text-muted); }
+
+/* COMPETITOR TABLE */
+.comp-table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 13px; }
+.comp-table th {
+    background: var(--bg-dark);
+    color: #F3EDE2;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 400;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+}
+.comp-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.comp-table tr:hover td { background: var(--bg-alt); }
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-family: 'DM Mono', monospace;
+}
+.tag.red { background: rgba(192,90,26,0.10); color: var(--accent); }
+.tag.blue { background: rgba(28,94,94,0.10); color: var(--teal); }
+.tag.green { background: rgba(42,122,122,0.10); color: var(--teal-light); }
+.tag.gold { background: rgba(201,150,46,0.10); color: var(--gold); }
+.tag.grey { background: var(--surface); color: var(--text-muted); }
+
+/* SWOT */
+.swot { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; margin: 20px 0; }
+.swot-box { padding: 24px; }
+.swot-box:nth-child(1) { background: rgba(28,94,94,0.08); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.swot-box:nth-child(2) { background: rgba(192,90,26,0.08); border-bottom: 1px solid var(--border); }
+.swot-box:nth-child(3) { background: rgba(42,122,122,0.06); border-right: 1px solid var(--border); }
+.swot-box:nth-child(4) { background: rgba(201,150,46,0.10); }
+.swot-label { font-size: 10px; letter-spacing: 2px; font-family: 'DM Mono', monospace; font-weight: 600; margin-bottom: 12px; text-transform: uppercase; }
+.swot-box:nth-child(1) .swot-label { color: var(--teal); }
+.swot-box:nth-child(2) .swot-label { color: var(--accent); }
+.swot-box:nth-child(3) .swot-label { color: var(--teal-light); }
+.swot-box:nth-child(4) .swot-label { color: var(--gold); }
+.swot-box ul { list-style: none; }
+.swot-box li { font-size: 13px; padding: 4px 0; padding-left: 16px; position: relative; }
+.swot-box li::before { content: '→'; position: absolute; left: 0; font-size: 11px; }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 28px; margin: 20px 0; }
+.timeline::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 0; width: 2px; background: var(--border); }
+.tl-item { position: relative; margin-bottom: 24px; }
+.tl-dot { position: absolute; left: -24px; top: 5px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+.tl-year { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
+.tl-title { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+.tl-desc { font-size: 13px; color: var(--text-muted); }
+
+/* TECH STACK */
+.tech-layer {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+.tech-layer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    min-width: 100px;
+    margin-top: 2px;
+}
+.tech-layer-content { flex: 1; }
+.tech-layer-content strong { font-size: 13px; font-weight: 600; }
+.tech-layer-content p { font-size: 12px; color: var(--text-muted); margin-top: 4px; margin-bottom: 0; }
+
+/* PM CRITIQUE */
+.critique-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 22px;
+    margin-bottom: 16px;
+}
+.critique-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+.critique-badge.risk { color: var(--accent); }
+.critique-badge.opp { color: var(--teal-light); }
+.critique-badge.gap { color: var(--gold); }
+.critique-title { font-weight: 600; font-size: 16px; margin-bottom: 8px; font-family: var(--font-display); }
+.critique-body { font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+
+/* STRATEGY DOC */
+.strat-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 28px 32px;
+    margin-bottom: 20px;
+}
+.strat-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.strat-header h3 { margin: 0; font-size: 18px; }
+.strat-header .num { font-family: var(--font-display); font-size: 36px; color: var(--border); line-height: 1; font-style: italic; }
+
+.initiative-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    align-items: start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+.initiative-row:last-child { border-bottom: none; }
+.initiative-name { font-weight: 600; }
+.initiative-desc { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+
+.okr-item { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.okr-item:last-child { border-bottom: none; }
+.okr-o { font-weight: 700; color: var(--text); }
+.okr-kr { color: var(--text-muted); padding-left: 16px; margin-top: 4px; font-size: 12px; }
+.okr-kr li { list-style: disc; margin-left: 16px; margin-top: 2px; }
+
+/* BRAND GRID */
+.brand-grid { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.brand-pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+}
+.brand-pill.flagship { border-color: var(--accent); color: var(--accent); background: rgba(192,90,26,0.08); }
+
+/* MISC */
+.footnote { font-size: 11px; color: var(--text-muted); margin-top: 8px; font-style: italic; }
+hr.fancy {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, var(--accent), var(--border), transparent);
+    margin: 32px 0;
+}
+
+/* FOOTER */
+footer {
+    background: var(--bg-dark);
+    color: rgba(243,237,226,0.28);
+    padding: 2rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+footer span { font-size: 0.72rem; letter-spacing: 0.05em; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .cover { padding: 80px 24px 48px; padding-top: calc(80px + 4.5rem); }
+    .container { padding: 0 24px; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+    .stat-box:nth-child(n+4) { border-top: 1px solid var(--border); }
+    .card-grid { grid-template-columns: 1fr; }
+    .card-grid.three { grid-template-columns: 1fr; }
+    .swot { grid-template-columns: 1fr; }
+    .swot-box:nth-child(1) { border-right: none; }
+    .swot-box:nth-child(3) { border-right: none; border-bottom: 1px solid var(--border); }
+    .initiative-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
+
+/* Page-specific additions (from VenaSolutions_Analysis.html pattern) */
+.callout ul { list-style: none; margin-top: 8px; }
+.callout li { padding: 3px 0; font-size: 13px; }
+.strat-list { font-size: 13px; color: var(--text-muted); padding-left: 20px; margin: 12px 0; }
+.strat-list li { margin-top: 4px; }
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="nav-light">
+    <a href="strategy.html" class="nav-back"><span class="arrow">←</span> Strategy</a>
+    <ul class="nav-links">
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="teardowns.html">Teardowns</a></li>
+        <li><a href="ai-reports.html">AI Reports</a></li>
+        <li><a href="strategy.html" class="active">Strategy</a></li>
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#resume">Resume</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="cover">
+  <div class="cover-tag">Competitive Intelligence · December 2026</div>
+  <h1>Curinos:<br>The <em>Decision Layer</em> Bet</h1>
+  <p class="cover-sub">A market analysis, product audit, technology deep-dive, PM critique, and mock product strategy for the banking data company trying to turn 25 years of benchmarks into an AI decisioning platform.</p>
+  <div class="cover-meta">
+    <div>HEADQUARTERS<span>New York, NY</span></div>
+    <div>FOUNDED<span>2021 (Novantas roots, 1999)</span></div>
+    <div>DEPOSITS COVERED<span>$6T+ (company-reported)</span></div>
+    <div>STATUS<span>Private · PE-backed (Inflexion)</span></div>
+    <div>COVERAGE<span>Retail, commercial &amp; mortgage banking</span></div>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-box"><div class="stat-num accent">$6T+</div><div class="stat-label">Deposits in weekly data</div></div>
+  <div class="stat-box"><div class="stat-num blue">2,500+</div><div class="stat-label">Institutions' rate data</div></div>
+  <div class="stat-box"><div class="stat-num">1,500+</div><div class="stat-label">Clients (self-reported)</div></div>
+  <div class="stat-box"><div class="stat-num accent">$559</div><div class="stat-label">Cost / checking acq. '25</div></div>
+  <div class="stat-box"><div class="stat-num blue">&lt;1%</div><div class="stat-label">Prospects with real value</div></div>
+  <div class="stat-box"><div class="stat-num">$1.6B</div><div class="stat-label">Flagship case, 1 bank</div></div>
+</div>
+
+<div class="container">
+
+<!-- SECTION 1 -->
+<div class="section">
+  <div class="section-label">§ 01 — Company Overview</div>
+  <h2>Who Is Curinos?</h2>
+
+  <p>Curinos sells banks and credit unions a view of the market that no single bank can see from its own books. It combines <strong>contributed account-level deposit data, competitor rate and fee data, digital-banking benchmarks and lending performance data</strong> with analytics software and advisory services. In 2026 it repositioned the whole company around "decision intelligence" and a new flagship platform, <strong>Curinos One</strong>.</p>
+
+  <p>The company was formed in 2021 when Informa's Financial Benchmarking &amp; Omnichannel Experience (FBX) business was combined with the founder-owned analytics firm Novantas, with Inflexion Partnership Capital as investor. Curinos is private and discloses no revenue. Third-party aggregators show only a statistical $100–500M placeholder, which I have not relied on.</p>
+
+  <div class="callout gold">
+    <strong>Core Thesis</strong>
+    Curinos is a <em>benchmark data company</em> that is trying to become a <em>decisioning software company</em>. The data asset is real and hard to copy. The harder question is whether the software layer on top of it can be proven, packaged and sold at software margins before the leadership and ownership clock runs out.
+  </div>
+
+  <h3>Leadership &amp; Corporate Structure</h3>
+  <div class="card-grid">
+    <div class="card"><h4>Sid Singh — CEO</h4><p>Fintech, SaaS and data-analytics operator with 25+ years of experience and an M&amp;A emphasis. Previously CEO of Retriever Medical (2023–2025); earlier roles at Equifax and Global Payments; former Paya board director. In the seat by April 2026.</p></div>
+    <div class="card"><h4>Olly Downs — Chief Technology, Product &amp; AI Officer</h4><p>Founder-CEO of Amplero before its acquisition by Novantas. Joined Curinos as Chief Data Scientist in 2023 and became CTO &amp; AI Officer in early 2025. The architectural author of the reinforcement-learning-plus-GenAI approach.</p></div>
+    <div class="card"><h4>Craig Henderson — CFO</h4><p>Appointed April 2026. Ex-CFO of GlobalMeet (sold to Harris Computer); earlier at Nextiva. The press release stresses "disciplined growth" and acquisitions experience.</p></div>
+    <div class="card"><h4>Pete Gilchrist — Chief Business Officer</h4><p>Public voice of the deposit-growth narrative (Citi Beyond the Basics, May 2026). Sarah Welch (GM Consumer) and Margarita Vacanti (SVP Commercial) front the other segments.</p></div>
+  </div>
+  <p class="footnote">Jeff Hack was named CEO in January 2025, succeeding Craig Woodward (CEO since 2021). By April 2026 Sid Singh was CEO. I could not find the announcement of that handover.</p>
+
+  <h3>Evolution Timeline</h3>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1999 / 2021</div><div class="tl-title">Novantas lineage; Curinos formed</div><div class="tl-desc">Novantas (analytics advisory, founder-owned) combines with Informa's FBX benchmarking business. Inflexion backs the carve-out and standalone build-out.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2023</div><div class="tl-title">Finovate debut; Downs joins as Chief Data Scientist</div><div class="tl-desc">First public push into AI-driven marketing optimization through Amplero.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-title">Distribution partnerships begin</div><div class="tl-desc">Lender Price (Mar), Amplero GenAI creative workflow (Apr), Databricks Marketplace listing (Sep), Bankrate deposit-growth channel (Oct).</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Dec 2024</div><div class="tl-title">Reported Informa exit (unverified)</div><div class="tl-desc">One promotional third-party profile says Informa sold its stake to Inflexion for $200M cash plus an earnout. I found no corroboration; treat as unconfirmed.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Jan 2025</div><div class="tl-title">CEO change; Downs elevated to CTO &amp; AI Officer</div><div class="tl-desc">Hack replaces Woodward. Downs takes the technology and AI remit.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Jun–Nov 2025</div><div class="tl-title">Embedded-analytics and Copilot wave</div><div class="tl-desc">SunTec (Jun), CurinosCopilot inside Retail Deposit Optimizer (Sep 23), U.S. patent on combined reinforcement and generative learning, White Clay (Nov).</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">Apr 2026</div><div class="tl-title">New CFO; "AI-first" language adopted company-wide</div><div class="tl-desc">Henderson appointed. Press releases now describe Curinos as "AI-first decision intelligence."</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">May–Oct 2026</div><div class="tl-title">Curinos One launches; Databricks "Built-On"</div><div class="tl-desc">Launch May 12. Databricks Built-On partnership Jul 9 with a 120-day path-to-value blueprint. Architecture explanation published in October.</div></div>
+  </div>
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+  <div class="section-label">§ 02 — Market Analysis</div>
+  <h2>Industry Landscape &amp; Competitive Positioning</h2>
+
+  <h3>The Market Problem Curinos Sells Into</h3>
+  <p>Banks are caught in a funding squeeze. Per Curinos' own analysis, loan volume rose almost 8% over five years while deposits rose only 3%. The cost of acquiring a customer has roughly doubled since 2019 while acquired balances have shrunk by about a quarter. Curinos puts the 2025 cost per checking acquisition at $559, and says half of switchers now spread balances across four or more banks (up from 7% in 2019).</p>
+
+  <div class="callout">
+    <strong>Treat these numbers as marketing, not market data</strong>
+    Every figure above comes from Curinos' own content. The homepage says acquisition cost is up 126% since 2018; the Citi conference article says it "doubled" since 2019. The baselines differ, and no methodology is published. The direction is plausible and consistent with industry commentary; the exact magnitudes are unaudited.
+  </div>
+
+  <div class="card-grid three">
+    <div class="card"><h4>Funding pressure</h4><p>Deposit growth lags loan growth. Rate betas behaved differently in the falling-rate cycle (Aug 2024–Mar 2026) than the rising one, which raises the value of elasticity-based pricing.</p></div>
+    <div class="card"><h4>Non-bank entrants</h4><p>Curinos' Q1 2026 review argues "everyone wants to be a bank" and that a credible bank no longer needs a branch network. This widens the acquisition fight and supports its growth thesis.</p></div>
+    <div class="card"><h4>AI-native decisioning</h4><p>Vendors now pitch coordinated, closed-loop decisions across pricing, marketing and retention in place of point analytics. Curinos, Earnix and Nomis are all converging on the same language.</p></div>
+  </div>
+
+  <h3>Competitive Map</h3>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Competitor</th><th>Model</th><th>Where they bite</th><th>Overlap with Curinos</th><th>Threat</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Earnix</strong></td><td>Pricing and personalization SaaS for banks and insurers</td><td>Product maturity, insurance cross-sell, Zelros acquisition for GenAI, large PE continuation round (reported Sept 2025)</td><td>Pricing optimization, AI decisioning</td><td><span class="tag red">HIGH</span></td></tr>
+      <tr><td><strong>Nomis Solutions</strong></td><td>Price and offer optimization, deposit analytics</td><td>20+ years in bank pricing; Yodlee partnership for transaction data</td><td>Deposit and loan pricing, offers</td><td><span class="tag red">HIGH</span></td></tr>
+      <tr><td><strong>In-house build on a lakehouse</strong></td><td>Bank data science teams on Databricks, Snowflake or cloud ML</td><td>Control, no vendor fee; Earnix itself argues most banks "can now build sophisticated pricing tools"</td><td>Everything except the benchmark data</td><td><span class="tag red">HIGH</span></td></tr>
+      <tr><td><strong>Core and digital platforms (FIS, Fiserv, Q2, Alkami, nCino)</strong></td><td>System-of-record vendors</td><td>Own the workflow and the data. Curinos benchmarks their digital products and partners with FIS</td><td>Embedded analytics; could build or buy</td><td><span class="tag gold">MEDIUM</span></td></tr>
+      <tr><td><strong>Cardlytics</strong></td><td>Ad platform inside bank channels</td><td>Adjacent: competes for the same marketing budget and bank-channel data</td><td>Acquisition, engagement</td><td><span class="tag grey">LOW</span></td></tr>
+      <tr><td><strong>Rate-data alternatives</strong></td><td>Rate surveys and aggregators</td><td>Commodity posted-rate data. Not benchmarked here; unverified</td><td>Pricing Data product</td><td><span class="tag gold">MEDIUM</span></td></tr>
+      <tr><td><strong>Horizontal AI (LLMs, agent platforms)</strong></td><td>General-purpose models and tooling</td><td>Curinos' launch release claims it offers "intelligence horizontal AI cannot replicate"</td><td>Copilot-style interfaces, content generation</td><td><span class="tag blue">RISING</span></td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">Competitor set drawn from Curinos' own content (which names Nomis and Earnix), CB Insights and trade press. Treat the threat ratings as my judgment, not a market-share measurement.</p>
+
+  <h3>Key Success Factors in This Market</h3>
+  <ul class="strat-list">
+    <li><strong>Proprietary, contributory data</strong> that clients cannot rebuild alone.</li>
+    <li><strong>Proof of causal lift</strong> via holdout and control groups. Banks buy outcomes, not dashboards.</li>
+    <li><strong>Workflow embedding</strong> into pricing committees, core systems and marketing stacks.</li>
+    <li><strong>Regulatory-grade governance</strong>: explainability, guardrails, auditability.</li>
+    <li><strong>Time to value.</strong> Legacy cycles run 120–180 days from insight to optimization, by Curinos' account.</li>
+  </ul>
+
+  <h3>Recent Performance &amp; Areas of Struggle</h3>
+  <div class="card-grid">
+    <div class="card"><h4>What we can see</h4><p>A steady cadence of launches and partnerships; a new CFO hired for scale and acquisitions; a flagship platform launched in May 2026; public claims of deployments "across leading North American banks and credit unions." No financials, growth rate, retention or ARR are disclosed.</p></div>
+    <div class="card"><h4>What looks like struggle</h4><p>At least three CEOs and two CFOs since 2021. Glassdoor shows 3.2 of 5 from 104 reviews with 56% recommending; Blind shows 2.8 from four reviews. The recurring complaint is executive churn and direction. Small samples, but consistent with the org chart.</p></div>
+    <div class="card"><h4>Signal gap</h4><p>I found no meaningful Reddit or forum discussion of Curinos. Its market is enterprise buyers, so absence is expected, but it also means there is no independent customer voice outside curated testimonials.</p></div>
+    <div class="card"><h4>Ownership clock</h4><p>Inflexion has held since 2021. A CFO with a prior sale on his résumé and a CEO known for M&amp;A both point toward a transaction in the medium term. This is my inference, not a company statement.</p></div>
+  </div>
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+  <div class="section-label">§ 03 — Product Analysis</div>
+  <h2>What Curinos Sells, How It Is Built, and How AI-Ready It Is</h2>
+
+  <h3>Product Portfolio</h3>
+  <table class="comp-table">
+    <thead>
+      <tr><th>Product family</th><th>Job to be done</th><th>Primary buyer</th><th>Maturity</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Curinos One</strong><br>Capture · Compound · Primacy · Retention · Yield</td><td>Closed-loop decisioning: pick the next best action per customer, activate it, measure it, learn</td><td>CEO/CFO, heads of deposits, CMOs, CIOs</td><td><span class="tag gold">NEW · 1 MODULE LIVE</span></td></tr>
+      <tr><td><strong>Retail Deposit Analyzer / Optimizer</strong><br>+ CurinosCopilot</td><td>Benchmark cleared rates, betas and flows; model price elasticity; explain results conversationally</td><td>Deposit product, pricing, ALCO, treasury</td><td><span class="tag green">MATURE</span></td></tr>
+      <tr><td><strong>Deposit Optimizer Essentials</strong></td><td>Lighter deposit analytics for smaller banks, integrated with FIS IBS and HORIZON cores</td><td>Community banks, credit unions</td><td><span class="tag green">MATURE</span></td></tr>
+      <tr><td><strong>Commercial &amp; Small Business suite</strong></td><td>Deposit and fee pricing, treasury analytics, deal-pricing benchmarks (embedded in SunTec, Zafin, White Clay)</td><td>Commercial bankers, treasury management</td><td><span class="tag blue">EXPANDING</span></td></tr>
+      <tr><td><strong>Lending suite</strong><br>LendersBenchmark, Lenders Optimizer, PriceTek, home-lending margin management</td><td>Benchmark lending performance and set margins; mortgage indices</td><td>Retail lending, mortgage lenders</td><td><span class="tag green">MATURE</span></td></tr>
+      <tr><td><strong>Amplero Personalization Optimizer</strong></td><td>Reinforcement-learning marketing treatments plus GenAI creative, with compliance review</td><td>CMOs, digital marketing</td><td><span class="tag green">PROVEN</span> (Synovus, MarCom Gold)</td></tr>
+      <tr><td><strong>Digital Banking Analyzer</strong></td><td>Benchmark 180,000+ checking-account digital capabilities and journeys</td><td>Digital product teams; banking-tech vendors</td><td><span class="tag green">MATURE</span></td></tr>
+      <tr><td><strong>Pricing Data</strong></td><td>Institution-level rate and fee data via platform, alerts and an Excel add-in API</td><td>Pricing analysts</td><td><span class="tag green">CORE</span></td></tr>
+      <tr><td><strong>Advisory</strong></td><td>Strategy for acquisition, pricing, branch footprint, treasury, M&amp;A</td><td>Executives</td><td><span class="tag green">LEGACY (NOVANTAS)</span></td></tr>
+    </tbody>
+  </table>
+  <p class="footnote">The public sitemap lists dozens of named products and pages (Analyzer, Optimizer, PriceTek, SalesScape, StrataScape, DemandScape and others). That sprawl is a finding in its own right; see §05.</p>
+
+  <h3>Claimed Outcomes (all company-reported)</h3>
+  <div class="card-grid three">
+    <div class="card"><h4>West Coast regional bank</h4><p>130% higher average DDA balances versus a mail control. A control group is used, which is good practice.</p></div>
+    <div class="card"><h4>Southeast regional bank</h4><p>77% of account openers chose premium checking versus 43% organically.</p></div>
+    <div class="card"><h4>"Top digital bank" / "$100B+ asset bank"</h4><p>$1.6B+ in new balances; elsewhere described as about 75% lower acquisition cost of funds and a 10x first-year payback. Unnamed and undated.</p></div>
+  </div>
+  <div class="callout">
+    <strong>Critical read</strong>
+    The $1.6B figure appears on the homepage, in the launch release and in the Citi article, described three different ways ("top digital bank," "one client," "$100B+ asset bank"). It is very likely the same single case. The outcome is quoted "since launch" of a platform that only reached general availability in May 2026, so the deployment probably predates the launch. One unnamed reference is carrying the whole narrative.
+  </div>
+
+  <h3>Core Technology Stack</h3>
+  <p>This is reconstructed from Curinos job postings, partner announcements and its own architecture content. Items marked <em>(inferred)</em> are my reading, not a Curinos statement.</p>
+
+  <div class="tech-layer"><div class="tech-layer-label">Data acquisition</div><div class="tech-layer-content"><strong>Contributory and collected data</strong><p>Weekly anonymized account-level deposit data covering $6T+; direct rate and fee contributions from roughly 600 client institutions; posted-rate data on 2,500+ institutions; survey-based commercial data; digital-journey capture for Digital Banking Analyzer. The contributory model is the moat and the main regulatory surface.</p></div></div>
+  <div class="tech-layer"><div class="tech-layer-label">Data platform</div><div class="tech-layer-content"><strong>Databricks on AWS (lakehouse)</strong><p>Postings require Databricks and name Unity Catalog, Feature Store, Delta Live Tables and Workflows, with Apache Spark, Python and SQL. Orchestration via Airflow or AWS Glue; Azure and GCP are "a plus." Legacy traces of HDFS, SSIS, dbt and Scala/Java show a Hadoop-era heritage. Monte Carlo appears in a posting's skills list (inferred: data observability).</p></div></div>
+  <div class="tech-layer"><div class="tech-layer-label">Data sharing</div><div class="tech-layer-content"><strong>Databricks Marketplace → Built-On</strong><p>Marketplace listing (Sept 2024) evolved into a July 2026 "Built-On" partnership with bi-directional, zero-copy and federated integration that runs inside the bank's own governance. The Databricks blueprint promises a path to value within 120 days.</p></div></div>
+  <div class="tech-layer"><div class="tech-layer-label">AI / ML</div><div class="tech-layer-content"><strong>Adaptive decisioning: reinforcement learning + generative AI</strong><p>U.S. Patent 12,457,247 covers combining RL with GenAI for continuously optimizing, compliant decisions and content; early implementations cite a 23% lift in new deposit growth. Curinos describes RL choosing actions within configured guardrails and GenAI explaining and generating content. Elasticity models and long-term-value estimation sit under the Optimizer products.</p></div></div>
+  <div class="tech-layer"><div class="tech-layer-label">Activation</div><div class="tech-layer-content"><strong>Works through the bank's existing stack</strong><p>Decisions activate via APIs and events into CRMs, marketing automation and pricing engines. Embedded delivery inside SunTec, Zafin, White Clay, FIS cores and Lender Price. An API-based Excel add-in serves pricing analysts.</p></div></div>
+  <div class="tech-layer"><div class="tech-layer-label">Governance</div><div class="tech-layer-content"><strong>Human-in-the-loop, auditable</strong><p>Auditable decisions tied to signals, target outcomes and control-group performance; the bank owns rules and oversight; "human judgment remains central." This is the right posture for a regulated buyer.</p></div></div>
+  <div class="tech-layer"><div class="tech-layer-label">Delivery</div><div class="tech-layer-content"><strong>Sales-led SaaS plus advisory and client success</strong><p>Web platforms, client forums, "Client Success coaching" and advisory engagements. The model is high-touch rather than self-serve.</p></div></div>
+
+  <h3>AI Strategy &amp; Readiness</h3>
+  <p>Curinos' AI story has three layers: <strong>CurinosCopilot</strong> (Sept 2025), a conversational layer on Retail Deposit Optimizer that turns model outputs into executive-ready explanations; <strong>Amplero</strong>, RL-driven personalization with GenAI creative; and <strong>Curinos One</strong>, which aims to unify these into a decision engine fed by first-party, third-party and benchmark data. The Copilot is described as "agentic," but what is described is explanation and reporting, not autonomous action.</p>
+
+  <table class="comp-table">
+    <thead><tr><th>Readiness dimension</th><th>Assessment</th><th>Rating</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Proprietary data</strong></td><td>25 years of benchmarks plus weekly account-level data. Difficult for any client or LLM vendor to replicate.</td><td><span class="tag green">STRONG</span></td></tr>
+      <tr><td><strong>Data infrastructure</strong></td><td>Modern lakehouse, feature store, governed sharing with clients' own Databricks estates.</td><td><span class="tag green">STRONG</span></td></tr>
+      <tr><td><strong>Model IP</strong></td><td>Issued patent; Amplero RL heritage; a founder-scientist runs technology.</td><td><span class="tag green">STRONG</span></td></tr>
+      <tr><td><strong>Governance &amp; explainability</strong></td><td>Guardrails, control groups, human oversight are stated. Independent audit evidence is not public.</td><td><span class="tag blue">GOOD</span></td></tr>
+      <tr><td><strong>Evidence of causal lift</strong></td><td>One large unnamed case, two small regional-bank stats, no third-party validation.</td><td><span class="tag red">WEAK</span></td></tr>
+      <tr><td><strong>Product completeness</strong></td><td>One live Curinos One module (Capture); the rest announced as coming. Naming is inconsistent: the homepage lists "Compound" while the Citi article does not mention it.</td><td><span class="tag gold">PARTIAL</span></td></tr>
+      <tr><td><strong>Organizational stability</strong></td><td>Leadership turnover at CEO and CFO level; AI strategy tied to one executive.</td><td><span class="tag gold">WATCH</span></td></tr>
+    </tbody>
+  </table>
+  <div class="callout blue">
+    <strong>Readiness verdict</strong>
+    Curinos is <em>AI-ready on inputs and unproven on outputs</em>. It has the data, infrastructure and IP that most competitors lack. What it lacks is a public, verifiable body of evidence that the decision layer outperforms what a capable bank could assemble from its own data plus Curinos' benchmarks.
+  </div>
+</div>
+
+<!-- SECTION 4 -->
+<div class="section">
+  <div class="section-label">§ 04 — Customer Segments</div>
+  <h2>Who Buys, Why, and What the Evidence Says</h2>
+
+  <table class="comp-table">
+    <thead><tr><th>Segment</th><th>Problem</th><th>Curinos entry point</th><th>Named evidence</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Large and regional banks (retail)</strong></td><td>Expensive, low-quality deposit acquisition; pricing without elasticity data</td><td>Retail Deposit Optimizer, Curinos One, Amplero</td><td>KeyBank (deposit optimization), Synovus (marketing), Citi listed among clients</td></tr>
+      <tr><td><strong>Community banks and credit unions</strong></td><td>No data science team; need benchmarks and guidance</td><td>Deposit Optimizer Essentials via FIS; Adrenaline Forge</td><td>Partner-led; few public customer names</td></tr>
+      <tr><td><strong>Commercial banking</strong></td><td>Revenue leakage from inconsistent deal and fee pricing</td><td>Embedded benchmarks in SunTec, Zafin, White Clay</td><td>Partner announcements; Celent quote on leakage appears in the Zafin release</td></tr>
+      <tr><td><strong>Mortgage and consumer lenders</strong></td><td>Margin pressure, rate volatility</td><td>LendersBenchmark, Lender Price integration, margin management</td><td>Lender Price partnership; press commentary by Curinos lending leads</td></tr>
+      <tr><td><strong>Digital-banking vendors and global banks</strong></td><td>Objective view of digital capabilities versus competitors</td><td>Digital Banking Analyzer</td><td>HSBC (testimonial); NCR, Backbase, Q2, FIS, Alkami and Fiserv benchmarked</td></tr>
+      <tr><td><strong>Fintechs</strong></td><td>Market access and data</td><td>Fintech Incubator (second cohort opened Feb 2026)</td><td>Early; no outcomes published</td></tr>
+    </tbody>
+  </table>
+
+  <h3>What the Segment Picture Tells Us</h3>
+  <div class="card-grid">
+    <div class="card"><h4>Beachhead is deposits</h4><p>Almost every named customer story concerns deposits or marketing for deposits. Lending and commercial are credible but visibly thinner on proof.</p></div>
+    <div class="card"><h4>Distribution runs through partners</h4><p>FIS for community banks; SunTec, Zafin and White Clay for commercial; Databricks for data-forward banks; Bankrate for consumer reach. Curinos is building a channel, not just a sales team.</p></div>
+    <div class="card"><h4>Customer voice is curated</h4><p>Public references are testimonials on Curinos pages. I found no independent reviews, analyst quadrant placement or customer-run case studies.</p></div>
+    <div class="card"><h4>Scale claim is soft</h4><p>"1,500+ clients globally" is reported on a third-party promotional profile and is not on the company's homepage. Contract size, retention and expansion are unknown.</p></div>
+  </div>
+</div>
+
+<!-- SECTION 5 -->
+<div class="section">
+  <div class="section-label">§ 05 — PM Critique</div>
+  <h2>Product Strategy Assessment: What's Real, What's Risk, What's Missing</h2>
+
+  <div class="critique-item">
+    <div class="critique-badge risk">▲ Risk</div>
+    <div class="critique-title">One reference case is carrying a platform launch</div>
+    <div class="critique-body">The $1.6B outcome is unnamed, undated, described three ways and quoted from a deployment that predates general availability. A buyer's CFO will ask for a holdout design, a named reference and a payback calculation. Curinos has the right words ("control-group performance," "auditable decisions") but not yet the public artifacts. For a company whose entire brand is benchmarking, <em>failing to benchmark itself</em> is a credibility gap.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge gap">◆ Gap</div>
+    <div class="critique-title">What is sold is ahead of what has shipped</div>
+    <div class="critique-body">The launch release says further modules for primacy, retention and profitability are "scheduled for launch shortly." The Citi article names Capture as the only live module and lists four future areas, without mentioning Compound, which the homepage presents as a named product. Five outcomes are marketed; one is live. In a sales-led, long-cycle category this invites buyers to wait, or to compare against a finished competitor.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge gap">◆ Gap</div>
+    <div class="critique-title">Portfolio sprawl hides the platform story</div>
+    <div class="critique-body">Dozens of named SKUs (Analyzers, Optimizers, PriceTek, SalesScape, StrataScape, DemandScape, Amplero, Copilot) tell a legacy-consolidation story. Curinos One's pitch is "one native platform, not individual products stitched together," yet the company itself is still stitched together from Novantas, FBX and Amplero. There is no visible product architecture that shows how a client moves from Analyzer to Optimizer to One.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge risk">▲ Risk</div>
+    <div class="critique-title">The Databricks strategy cuts both ways</div>
+    <div class="critique-body">Built-On makes adoption faster and satisfies bank security teams. It also puts Curinos inside the client's lakehouse, next to the client's own data scientists and models, and lowers switching costs. If the benchmark data is the only irreplaceable ingredient, the decision layer is exposed to "buy the data, build the engine." Meanwhile, the stated Blueprint promise of value "within 120 days" barely improves on the 120–180 days Curinos itself cites as the legacy cycle.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge risk">▲ Risk</div>
+    <div class="critique-title">Leadership churn against a multi-year platform bet</div>
+    <div class="critique-body">At least three CEOs and two CFOs in under five years, with the AI vision anchored to one technology executive. Glassdoor and Blind are small samples but describe the same pattern of resets. A decisioning platform needs sustained roadmap discipline and customer trust over a 3–5 year horizon, which sits uneasily with an ownership period already past five years.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge opp">● Opportunity</div>
+    <div class="critique-title">Turn the benchmarking brand into a verification brand</div>
+    <div class="critique-body">No other vendor can credibly say "we see $6T of deposits." Curinos could use that vantage point to publish standardized, peer-matched lift measurements for its own clients, with cohort controls drawn from its dataset. That converts the data moat into proof, and proof into pricing power. It is the single most differentiated move available.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge opp">● Opportunity</div>
+    <div class="critique-title">Embedded distribution into the commercial and mid-market long tail</div>
+    <div class="critique-body">SunTec, Zafin, White Clay and FIS are already routing Curinos data to bankers inside tools they use. Extending these from <em>benchmarks in the workflow</em> to <em>decisions in the workflow</em> reaches banks that will never staff a data-science team or run a 120-day program.</div>
+  </div>
+
+  <div class="critique-item">
+    <div class="critique-badge gap">◆ Gap</div>
+    <div class="critique-title">"Agentic" is a label, not yet a capability</div>
+    <div class="critique-body">CurinosCopilot is described as agentic AI, but the documented function is summarizing, explaining and drafting materials. That is useful and low-risk. The roadmap question is where bounded, auditable <em>action</em> begins, such as proposing a rate change with its elasticity evidence and routing it to ALCO for approval.</div>
+  </div>
+</div>
+
+<!-- SECTION 6 -->
+<div class="section">
+  <div class="section-label">§ 06 — SWOT</div>
+  <h2>Strengths, Weaknesses, Opportunities, Threats</h2>
+  <div class="swot">
+    <div class="swot-box">
+      <div class="swot-label">Strengths</div>
+      <ul>
+        <li>Contributory account-level data on $6T+ of deposits</li>
+        <li>25 years of benchmarks and brand with bank executives</li>
+        <li>Modern Databricks/AWS lakehouse and governed sharing</li>
+        <li>Patented RL + GenAI approach; Amplero proof points</li>
+        <li>Partner distribution through cores and deal-pricing tools</li>
+        <li>Governance posture suited to regulated buyers</li>
+      </ul>
+    </div>
+    <div class="swot-box">
+      <div class="swot-label">Weaknesses</div>
+      <ul>
+        <li>Thin public proof of platform ROI; one flagship case</li>
+        <li>One of five Curinos One modules clearly live</li>
+        <li>Sprawling product catalog from three merged heritages</li>
+        <li>Frequent executive turnover; modest employee sentiment</li>
+        <li>No disclosed financials, retention or growth metrics</li>
+        <li>Sales-led, high-touch delivery limits scale</li>
+      </ul>
+    </div>
+    <div class="swot-box">
+      <div class="swot-label">Opportunities</div>
+      <ul>
+        <li>Independent, benchmark-based lift verification as a product</li>
+        <li>Outcome-linked commercial models</li>
+        <li>Embedded decisioning in commercial and core workflows</li>
+        <li>Primacy, retention and yield modules across the lifecycle</li>
+        <li>Mid-market "Essentials" tier through FIS-style channels</li>
+        <li>M&amp;A for adjacent decisioning capabilities</li>
+      </ul>
+    </div>
+    <div class="swot-box">
+      <div class="swot-label">Threats</div>
+      <ul>
+        <li>Earnix and Nomis converging on the same decisioning claim</li>
+        <li>Banks building in-house on their own lakehouses</li>
+        <li>Core vendors bundling analytics into platform contracts</li>
+        <li>Privacy and data-rights scrutiny of consortium data</li>
+        <li>Rate-cycle shifts that reduce deposit-funding urgency</li>
+        <li>Ownership transition disrupting roadmap and retention of talent</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7 -->
+<div class="section">
+  <div class="section-label">§ 07 — Mock Product Strategy</div>
+  <h2>Product Strategy 2027–2028: From Benchmarks to Verified Decisions</h2>
+
+  <div class="callout">
+    <strong>Document Type</strong>
+    A mock product strategy written from the perspective of a senior product leader at Curinos. It is grounded in public information and represents analytical recommendations, not Curinos' internal roadmap. All targets are illustrative.
+  </div>
+
+  <div class="strat-section">
+    <div class="strat-header"><div class="num">01</div><h3>Strategic Vision &amp; North Star</h3></div>
+    <p><strong>Vision:</strong> Curinos becomes the system that tells a bank not only what the market is doing, but what a decision will do for <em>its</em> margin, and proves it afterwards.</p>
+    <p><strong>North Star Metric:</strong> <em>Control-verified incremental profitable balances per client per year</em>. This forces measurement discipline (a holdout exists), profitability (cost of funds is netted) and client-level attribution. Baseline: not published today.</p>
+    <p><strong>The Strategic Pivot:</strong> From "the best data and analytics for banks" to "the decision layer whose results are independently verifiable." The data stays the moat. Proof becomes the product.</p>
+  </div>
+
+  <div class="strat-section">
+    <div class="strat-header"><div class="num">02</div><h3>Three Strategic Bets</h3></div>
+
+    <h4>Bet 1: Curinos Proof — standardize and publish lift</h4>
+    <p>Build a measurement layer that every Curinos One deployment uses: a pre-registered holdout design, a net-of-funding-cost lift calculation and a peer-matched baseline drawn from Curinos benchmarks. Publish three named case studies with client permission and commission an external review of the methodology.</p>
+    <div class="callout blue">
+      <strong>Why This First</strong>
+      Every other claim, from the 10x payback to the 23% growth lift, becomes credible once the method is public. It also hands the sales team a defensible answer to the CFO's first question and gives investors a durable story.
+    </div>
+
+    <h4>Bet 2: Finish and simplify the platform</h4>
+    <p>Ship the remaining Curinos One modules on one decision graph and retire the sprawl. Collapse the catalog into three tiers: <strong>Intelligence</strong> (data and benchmarks), <strong>Optimizer</strong> (models and elasticity) and <strong>One</strong> (closed-loop decisioning), with a clear client path between them.</p>
+    <div class="card-grid">
+      <div class="card"><h4>Phase 1 (H1 2027): Complete the loop</h4><p>General availability for primacy and retention modules. Retire "Compound" ambiguity: one name, one definition.</p></div>
+      <div class="card"><h4>Phase 2 (H2 2027): Bounded action</h4><p>Copilot proposes and routes pricing and offer changes with elasticity evidence to approvers. Every action logged and reversible.</p></div>
+      <div class="card"><h4>Phase 3 (2028): Portfolio optimization</h4><p>Yield and profitability calibration across deposits and lending, tied to ALCO workflows.</p></div>
+      <div class="card"><h4>Moat Mechanism</h4><p>Each deployment adds outcome data to the cross-bank benchmark, so the platform improves for every client without exposing any single client's data.</p></div>
+    </div>
+
+    <h4>Bet 3: A distribution flywheel for the long tail</h4>
+    <p>Package a "Curinos One Essentials" tier for community banks and credit unions through FIS-style core partnerships, and extend SunTec, Zafin and White Clay integrations from benchmarks to recommended actions. Pair this with an outcome-linked pricing option where the client pays more as verified lift grows.</p>
+    <div class="callout green">
+      <strong>Commercial Logic</strong>
+      The enterprise sale is long and expensive. Channels carry the mid-market at lower cost, and outcome-linked pricing turns Curinos' confidence into a signal a skeptical buyer can see.
+    </div>
+  </div>
+
+  <div class="strat-section">
+    <div class="strat-header"><div class="num">03</div><h3>Prioritized Initiative Roadmap</h3></div>
+    <div class="initiative-row" style="font-size:11px; color:var(--text-muted); font-family:'DM Mono',monospace; border-bottom:2px solid var(--text)">
+      <div>INITIATIVE</div><div>PRIORITY / TIMELINE</div><div>SUCCESS METRIC</div>
+    </div>
+    <div class="initiative-row">
+      <div><div class="initiative-name">Curinos Proof measurement standard</div><div class="initiative-desc">Pre-registered holdouts, net-of-funding lift, peer-matched baseline.</div></div>
+      <div><span class="tag red">P0 · Q1–Q2 2027</span></div>
+      <div>100% of new One deployments measured; 3 named case studies</div>
+    </div>
+    <div class="initiative-row">
+      <div><div class="initiative-name">Complete Curinos One module set</div><div class="initiative-desc">Primacy, retention and yield on one decision graph; single naming scheme.</div></div>
+      <div><span class="tag red">P0 · H1–H2 2027</span></div>
+      <div>All five outcomes in GA; zero naming conflicts across site and sales material</div>
+    </div>
+    <div class="initiative-row">
+      <div><div class="initiative-name">Product catalog rationalization</div><div class="initiative-desc">Three-tier architecture; migration path for existing Analyzer and Optimizer clients.</div></div>
+      <div><span class="tag gold">P1 · H2 2027</span></div>
+      <div>Catalog cut by 50%+; upsell rate Intelligence→Optimizer→One tracked</div>
+    </div>
+    <div class="initiative-row">
+      <div><div class="initiative-name">Copilot bounded-action layer</div><div class="initiative-desc">Propose, justify and route changes for approval; full audit log.</div></div>
+      <div><span class="tag gold">P1 · H2 2027</span></div>
+      <div>30% of pricing changes originate from proposals; zero unapproved actions</div>
+    </div>
+    <div class="initiative-row">
+      <div><div class="initiative-name">Curinos One Essentials via core partners</div><div class="initiative-desc">Packaged, faster onboarding for community banks and credit unions.</div></div>
+      <div><span class="tag gold">P1 · 2028</span></div>
+      <div>Time to first decision under 60 days; 100+ institutions</div>
+    </div>
+    <div class="initiative-row">
+      <div><div class="initiative-name">Outcome-linked pricing option</div><div class="initiative-desc">Fee tied to verified lift above a pre-agreed baseline.</div></div>
+      <div><span class="tag blue">P2 · 2028</span></div>
+      <div>20% of new One contracts on hybrid pricing</div>
+    </div>
+  </div>
+
+  <div class="strat-section">
+    <div class="strat-header"><div class="num">04</div><h3>OKRs (12–18 months)</h3></div>
+    <div class="okr-item">
+      <div class="okr-o">O1: Make Curinos One the best-evidenced decisioning platform in banking</div>
+      <div class="okr-kr"><ul>
+        <li>KR1: Three named, permissioned reference cases with published methodology</li>
+        <li>KR2: External methodology review completed and summarized publicly</li>
+        <li>KR3: Median verified payback under 12 months across deployments</li>
+      </ul></div>
+    </div>
+    <div class="okr-item">
+      <div class="okr-o">O2: Deliver the full platform that the market has been promised</div>
+      <div class="okr-kr"><ul>
+        <li>KR1: All announced Curinos One modules generally available</li>
+        <li>KR2: Median time from signature to first live decision under 90 days</li>
+        <li>KR3: Single product taxonomy adopted on the site, in contracts and in the UI</li>
+      </ul></div>
+    </div>
+    <div class="okr-item">
+      <div class="okr-o">O3: Widen distribution beyond direct enterprise sales</div>
+      <div class="okr-kr"><ul>
+        <li>KR1: 30% of new logos sourced through partners</li>
+        <li>KR2: Two commercial-pricing partners embedding recommended actions, not just benchmarks</li>
+        <li>KR3: Essentials tier pilot live with at least 10 institutions</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="strat-section">
+    <div class="strat-header"><div class="num">05</div><h3>Key Risks &amp; Mitigations</h3></div>
+    <table class="comp-table">
+      <thead><tr><th>Risk</th><th>Severity</th><th>Likelihood</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td>Measurement shows lower lift than marketing implies</td><td><span class="tag red">HIGH</span></td><td><span class="tag gold">MEDIUM</span></td><td>Publish methodology first, claims second. Segment results honestly; position the median, not the best case.</td></tr>
+        <tr><td>Clients build the decision layer in-house on Databricks</td><td><span class="tag red">HIGH</span></td><td><span class="tag red">HIGH</span></td><td>Make the benchmark graph, outcome data and verification the paid layer. Offer the engine as accelerator, not lock-in.</td></tr>
+        <tr><td>Data-rights or privacy challenge to consortium data</td><td><span class="tag red">HIGH</span></td><td><span class="tag gold">MEDIUM</span></td><td>Contribution terms, anonymization audits and published data-governance statement. Regular third-party review.</td></tr>
+        <tr><td>Competitors bundle similar claims into core platforms</td><td><span class="tag gold">MEDIUM</span></td><td><span class="tag gold">MEDIUM</span></td><td>Deepen partnerships so Curinos is the data and proof layer inside, not outside, those platforms.</td></tr>
+        <tr><td>Leadership or ownership change disrupts roadmap</td><td><span class="tag gold">MEDIUM</span></td><td><span class="tag red">HIGH</span></td><td>Document the architecture and measurement standard. Tie retention incentives to platform milestones.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="strat-section">
+    <div class="strat-header"><div class="num">06</div><h3>Strategic Don'ts</h3></div>
+    <div class="card-grid">
+      <div class="card"><h4>Don't launch new product names</h4><p>Every new name adds to the sprawl. Fold new capability into the three-tier architecture.</p></div>
+      <div class="card"><h4>Don't market modules before they ship</h4><p>Announcing five outcomes with one live erodes the credibility the benchmark brand took 25 years to build.</p></div>
+      <div class="card"><h4>Don't lean on "agentic" language</h4><p>Earn it with bounded, auditable action. Until then, "AI-assisted decisions" is both accurate and safer in a regulated sale.</p></div>
+      <div class="card"><h4>Don't quote unnamed hero cases</h4><p>One anonymous $1.6B figure repeated across channels reads as thin evidence. Replace it with several verified, smaller results.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 8 -->
+<div class="section" style="border-bottom:none;">
+  <div class="section-label">§ 08 — The Verdict</div>
+  <h2>The Verdict</h2>
+  <p>Curinos holds one of the more defensible data positions in financial services. The contributory deposit dataset, 25 years of benchmarks and a modern lakehouse give it inputs that horizontal AI vendors and most banks cannot match. The patent, the Amplero heritage and the governance posture are the right ingredients for regulated AI.</p>
+  <p>The weakness is on the other side of the pipeline. The decision platform has one live module, one flagship case and a catalog still shaped by three merged companies. The leadership record adds execution risk. The company is asking buyers to trust a decision engine before it has published the evidence its own benchmarking culture would demand of anyone else.</p>
+  <p>The next 12–18 months decide the story. If Curinos publishes verifiable lift, finishes the platform and simplifies the catalog, it becomes the reference decision layer for bank growth and a strong asset in any ownership transition. If it keeps leading with marketing claims and a single anonymous case, it risks being valued as a very good data business with an AI label.</p>
+  <div class="callout green">
+    <strong>Bottom Line</strong>
+    Curinos has the moat and lacks the proof. The strategy is to turn the benchmark vantage point into verified outcomes, finish what has been announced and use partners to reach the long tail, before in-house builds and competing decision platforms narrow the window.
+  </div>
+  <p class="footnote" style="margin-top:24px;">Sources: curinos.com (homepage, press releases, insights, leadership and solution pages), PR Newswire and Business Wire releases, FF News, Finovate, Finextra, CB Insights, Preqin, Inflexion, Mergr, Glassdoor, Blind, Cardlytics Q3 2026 results, Earnix and Nomis coverage, Curinos job postings, third-party profile on yespress.io. Analysis as of December 2026. Customer outcomes, client counts and data-coverage figures are company-reported and unaudited. Revenue is undisclosed. The December 2024 Informa-exit terms are single-source. Competitor threat ratings and the AI-readiness ratings are my judgment.</p>
+</div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<footer>
+    <span>© 2026 Mukul Dewangan</span>
+    <span>Product &amp; AI Leadership</span>
+</footer>
+
+</body>
+</html>
