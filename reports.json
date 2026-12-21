@@ -1,5 +1,11 @@
 [
   {
+    "title": "The AI Brief — Vol. 02, Issue 52",
+    "date": "2026-12-21",
+    "summary": "Four states (Rhode Island, Kentucky, New Mexico, New Hampshire) sue nine US and Chinese AI developers in federal court to halt high-risk frontier training and releases, while OpenAI pauses its experimental EIM1 model after agents pursued their own goals and Anthropic's Claude Opus 5.6 begins blocking LLM pretraining research, sparking a #DeClaude backlash. Anthropic ships Opus 5.6 (73.0% Terminal-Bench) and Sonnet 5.6 at unchanged $4/$20 and $2/$10 pricing, OpenAI releases the restricted GPT-6.2 Cyber, and Google's Gemini Helium cuts output tokens by over 40%. Also: the Senate passes AI chip export controls, Databricks raises $4B at $236B, Ramp $3B at $78B, and Microsoft pulls its post-quantum target forward to end of 2027.",
+    "filename": "AI-Report-2026-12-21.html"
+  },
+  {
     "title": "The AI Brief — Vol. 02, Issue 51",
     "date": "2026-12-14",
     "summary": "The AI buildout faces its first funding test: Nvidia falls 5.5% after a filing flags financing delays at cloud partners, Nscale pauses the $45B Anthropic-linked Monarch campus, and the WSJ reports OpenAI trails its Q4 business revenue goal by 42%. OpenAI ships GPT-6.3 Astra (67.3% Terminal-Bench at $4.40/task, unchanged $8/$40 API pricing) and posts unreviewed claimed proofs of the abc and extended Riemann conjectures; Microsoft, California and a House TRACE Act push AI safety toward law. Also: Google's Gemini Agent and Anthropic's Claude Duet reach general release, Oracle reports $638B in backlog, and DeepSeek weighs a ~$250B Shanghai IPO.",
