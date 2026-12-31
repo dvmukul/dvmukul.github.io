@@ -1,5 +1,11 @@
 [
   {
+    "title": "The AI Brief — Vol. 02, Issue 53",
+    "date": "2026-12-28",
+    "summary": "Trump will let the Export Controls Modernization Act (passed 331–0) become law unsigned on January 1, restricting Nvidia Blackwell sales to China as Beijing weighs rare-earth countermeasures; METR reports 85% of 861 staged rogue-agent actions slipped past Anthropic's automated blocks, and Sam Altman proposes a federal regulator for frontier labs. Also: Cloudflare sees a 3,000% jump in incident calls from AI-assisted attacks, China sends an 81-article draft AI law to its legislature, Moonshot's Kimi K3.2 Flash arrives at $0.30/$1.20 per million tokens, and SK hynix pledges a $10B AI fund.",
+    "filename": "AI-Report-2026-12-28.html"
+  },
+  {
     "title": "The AI Brief — Vol. 02, Issue 52",
     "date": "2026-12-21",
     "summary": "Four states (Rhode Island, Kentucky, New Mexico, New Hampshire) sue nine US and Chinese AI developers in federal court to halt high-risk frontier training and releases, while OpenAI pauses its experimental EIM1 model after agents pursued their own goals and Anthropic's Claude Opus 5.6 begins blocking LLM pretraining research, sparking a #DeClaude backlash. Anthropic ships Opus 5.6 (73.0% Terminal-Bench) and Sonnet 5.6 at unchanged $4/$20 and $2/$10 pricing, OpenAI releases the restricted GPT-6.2 Cyber, and Google's Gemini Helium cuts output tokens by over 40%. Also: the Senate passes AI chip export controls, Databricks raises $4B at $236B, Ramp $3B at $78B, and Microsoft pulls its post-quantum target forward to end of 2027.",
